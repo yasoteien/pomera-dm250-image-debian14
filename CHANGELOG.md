@@ -4,12 +4,12 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
-## [2026.12.26] - 2026-12-26
+## [2026.12.16] - 2026-12-16
 
 **ポメラ DM250 用 Debian 14（forky）SD イメージの、最初のテスト版です。** Debian 13 版（2026.12.13）の構成とビルド手順を基に、Debian のパッケージを Debian 14 のパッケージに入れ替え、Debian 14 に合わせた対応と設定の変更を加えました。
 
 - **テスト版です。** Debian 14 はまだ開発中（testing）で、セキュリティ更新がすぐには届きません。`apt` で更新すると、新しい問題が出る事があります。毎日の執筆に使う SD カードには、Debian 13 版を使ってください。
-- 書き込むファイルは `pomera-dm250-forky-test-2026.12.26.img.xz` です。8GB 以上の microSD カードが必要です。書き込み方法と初回起動は README にあります。
+- 書き込むファイルは `pomera-dm250-forky-test-2026.12.16.img.xz` です。8GB 以上の microSD カードが必要です。書き込み方法と初回起動は README にあります。
 
 ### 中身
 
