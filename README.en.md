@@ -1,0 +1,328 @@
+# pomera-dm250-image-debian14 (Debian 14 SD card image for the Pomera DM250, test release)
+
+A test release of an SD card image that runs Debian 14 (forky) on the King Jim Pomera DM250 (Japanese model). Write it to an SD card, insert the card, and power on.
+
+**For everyday use, use the stable Debian 13 image:** https://github.com/yasoteien/pomera-dm250-image/releases/latest
+
+The Japanese README ([README.md](README.md)) is the authoritative version.
+
+- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.9 (Linux 7.3 plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, and FDTP 1.18 (a writing tool, rebuilt for Debian 14, with the recommended settings applied).
+- Debian 14 has no Mozc for armhf, so Mozc 3.35 (mozc-server, ibus-mozc, uim-mozc, the settings tool and the candidate window) is built by us and included.
+- ssh key exchange is limited to post-quantum (PQC) methods by default (see "Post-quantum cryptography defaults").
+- Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3` (prototype games). They are only in the SD image (see "Extras").
+- **For the Japanese DM250 only.** Do not use it on the DM250US or the DM200.
+- By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
+- This is a test release. Read "About this test release" and the disclaimer below first.
+
+Version: 2026.12.26 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.26 )
+
+## About this test release
+
+- Debian 14 is still under development (testing). Security updates for testing do not arrive as quickly as for a Debian stable release.
+- Debian 14 changes almost daily until its release. An `apt` upgrade can bring problems not listed here, or stop something from working.
+- For the SD card you write with every day, use the Debian 13 image (https://github.com/yasoteien/pomera-dm250-image ). This test release is meant for a spare SD card.
+- What was checked on the real device, and the remaining problems, are under "Known issues" below.
+- Contents and default settings may change before the final release.
+
+## Disclaimer
+
+- This is a test release, provided without any warranty of function, quality, or fitness for a purpose. Use it at your own risk.
+- I (yasoteien) am not liable for any problem or loss to your Pomera, SD card, or data caused by using it.
+- This is unofficial and has no relation to King Jim, the Debian project, or ichinomoto's DM250 Debian 13 image. Please do not contact them about it.
+
+## What you need
+
+- **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
+- A PC that can write SD cards (Windows, macOS, or Linux).
+- `pomera-dm250-forky-test-2026.12.26.img.xz` and `SHA256SUMS` from the Release.
+
+## Verify the download (sha256)
+
+`SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
+
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.26.img.xz -Algorithm SHA256`
+- macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
+- Linux: `sha256sum -c --ignore-missing SHA256SUMS`
+
+(`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
+
+```
+116dea5faa2823e04dcc31d6c22b19b2d0bdcaf2bf23d425745d863dd1e86696  pomera-dm250-forky-test-2026.12.26.img.xz
+bcc68636db288d74ad3a4a0729fcd015ab92243328c3c6d14a56285cfe2348e0  pomera-dm250-forky-test-2026.12.26.img
+```
+
+## Writing the SD card
+
+### Easiest (Windows, macOS, Linux): Raspberry Pi Imager
+
+Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz` directly, without unpacking it.
+
+1. Install and open Raspberry Pi Imager.
+2. You do not need to choose a device ("No filtering" is fine).
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.26.img.xz`.
+4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
+5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
+6. When writing and verifying are done, eject the card.
+
+### Linux with dd
+
+```
+lsblk                          # find the SD card (e.g. /dev/sdX) by its size
+xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+```
+
+### macOS with dd
+
+Install `xz` with Homebrew or similar (`brew install xz`).
+
+```
+diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
+diskutil unmountDisk /dev/diskN
+xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+diskutil eject /dev/diskN
+```
+
+**Warning: if `of=` points to the wrong disk, that disk (even your PC's internal disk) is wiped.** Never type `sdX` or `diskN` literally; replace them with your own SD card. If in doubt, use Raspberry Pi Imager.
+
+## First boot
+
+Insert the card into the DM250 and power on.
+
+1. It boots with its own U-Boot. On the first boot **`/` grows to fill the SD card and a 1 GiB swap partition is made at the end** (only for the hibernation image; the everyday swap is a 384 MB compressed-memory zram). This can take some tens of seconds.
+2. A Japanese screen asks for:
+   - a user name and password (**there is no shared default password**; only the one you set here works; see "Password and root" below),
+   - whether to connect to Wi-Fi (nmtui opens; see "Known issues").
+3. Then the login prompt appears. After logging in, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
+
+Right after the first login, a USB audio message (`usb_set_interface failed (-110)`) may appear on the screen. Sound still works.
+
+Do the first boot on a Wi-Fi network you trust and choose a strong password. Afterwards, connect the cable and update first (see "Updates").
+
+### Internal memory and the built-in dictionary (Japanese DM250 only)
+
+After the user is made on the first boot, the documents in the internal memory are mounted **read-only**, and the built-in dictionary and ATOK proper nouns are imported into Mozc (automatically, without asking). This is done only after confirming that the machine is a Japanese DM250; otherwise nothing is done and a notice appears at login.
+
+- After the import, the SD card holds a copy of the ATOK proper nouns (in the Mozc dictionary). **Do not distribute or give that SD card, or copies of it, to others.**
+- By default, nothing is written to the internal memory.
+- **On the Debian 14 test release, mounting the internal memory and importing the built-in dictionary and ATOK proper nouns have not yet been checked on the real device** (it works the same way as on the Debian 13 image).
+
+If this cannot be set up automatically, a notice appears at login. You can then set it up with `sudo fdtp-pomera-setup`; press Enter to take the default answer to each question (the defaults are this image's recommended settings).
+
+#### Making the internal documents read-write
+
+They are read-only by default. Made read-write, documents edited in Debian can be opened in the stock software. To switch, run the command below while no application has a file in the internal memory open. It takes effect at once and stays so on later boots.
+
+```
+sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist rw
+```
+
+- If the power goes off or the DM250 freezes while a file is being written, files or the file system can be damaged. Back up important documents first.
+- Only when the boot finds the mark of an unfinished earlier write is `fsck.fat -n` run. Nothing is repaired automatically. If a problem is found, the documents are mounted read-only and a notice appears at login.
+
+To go back to read-only, run the command below, again while no file in the internal memory is open.
+
+```
+sudo sh /usr/share/fdtp/pomera/pomera_mount_internal.sh persist
+```
+
+`sudo fdtp-pomera-setup` can change this too, but it also asks about Wi-Fi power saving, the dictionaries and other settings, and a wrong answer changes them from the initial state. To change only the internal memory, use the commands above.
+
+## Tips
+
+### Power button, lid and hibernation
+
+- **A short press of the power button, or closing the lid, suspends the DM250.** Press the power button or open the lid to resume. The battery still drains slowly while suspended.
+- **Holding the power button forces the power off (emergencies only).** Unsaved documents are lost, and files can be damaged. Normally power off with `sudo poweroff` or from the XFCE log-out dialog.
+- **Hibernate from the XFCE log-out dialog or with `systemctl hibernate`.** The memory is written to the swap at the end of the SD card and the power goes off; powering on restores the session. Use it to pause your work without draining the battery.
+- When memory is almost full, hibernation can fail. The power then stays on and you return to where you were.
+- **On the Debian 14 test release, hibernation has not been checked on the real device yet** (it works the same way as on the Debian 13 image).
+
+### Muhenkan key combinations
+
+The DM250 keyboard has no PageUp, PageDown, Home or End keys. Hold the Muhenkan key and press:
+
+| Keys | Action |
+|---|---|
+| Muhenkan + Up | PageUp |
+| Muhenkan + Down | PageDown |
+| Muhenkan + Left | Home |
+| Muhenkan + Right | End |
+| Muhenkan + F1 | Dim the screen |
+| Muhenkan + F2 | Brighten the screen |
+
+Pressed alone, Muhenkan types Muhenkan.
+
+### GPU suspend and the battery
+
+The GPU waits 15 minutes instead of 0.2 seconds before it suspends. This keeps FDTP from stalling after a key press, but uses more battery. Debian on the DM250 already uses more battery than the stock software, so if battery life matters more, go back to 0.2 seconds with the command below and reboot.
+
+```
+sudo rm /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
+To set 15 minutes again, run the command below and reboot.
+
+```
+echo 'ACTION=="bind", SUBSYSTEM=="platform", KERNEL=="10090000.gpu", ATTR{power/autosuspend_delay_ms}="900000"' | sudo tee /etc/udev/rules.d/91-pomera-gpu.rules
+```
+
+### Memory and swap
+
+The DM250 has 1 GB of RAM. The everyday swap is zram (384 MB, lzo-rle), which compresses part of the memory; in effect it adds roughly 200 MB of memory.
+
+- Swap on the SD card was extremely slow and could freeze the machine when memory ran out. With zram, the machine does not slow down badly when memory runs short.
+- If memory still runs out, an application is closed instead of the machine freezing.
+- The 1 GiB swap at the end of the SD card is used only for hibernation.
+
+### Exchanging files with a PC (the FAT partition on the SD card)
+
+The first partition of the SD card (FAT32, 1 GiB, label POMERA) is for exchanging files with a PC; a PC sees it when you insert the card. On Debian, mount it with the commands below (it is not mounted at boot).
+
+```
+sudo mkdir -p /mnt/sd
+sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
+```
+
+When done, unmount it with `sudo umount /mnt/sd`, and power off before removing the SD card.
+
+### Console language
+
+Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
+
+### Password and root
+
+- The root account is locked. Use `sudo` as the user made on the first boot (it asks for your password).
+- **If you forget your password, you can neither log in nor use `sudo`.** Then write the image again. Documents in your home directory are on the Linux (ext4) partition, which Windows and macOS cannot open directly; copy them off with a Linux PC before rewriting the card.
+
+### Main software included
+
+- Writing: FDTP, vim, emacs, nkf
+- Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
+- Archives: zip, unzip, unar, lhasa, bzip2
+- Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
+- XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
+- Audio: fluidsynth, alsa-utils
+- Emulator: px68k-pomera (X68000)
+
+## X68000 emulator (px68k-pomera)
+
+The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pomera) is included and is updated from the apt repository (pomera-kernel-apt).
+
+- Run `x68` on the text console (not under X) to start Human68k. Quit with `POWEROFF` or by holding ESC for 2 seconds.
+- No X68000 software other than Human68k is included. `x68-get list` shows what can be downloaded from the original distribution sites; files are saved under `~/x68k`.
+- The included IPL-ROM, CGROM and Human68k 3.02 (not GPL) were released free of charge by Sharp and other rights holders; see `/usr/lib/px68k-pomera/system/許諾条件.txt` for the terms.
+- See `/usr/share/doc/px68k-pomera/README.md` and `MANUAL.md`.
+
+## Extras
+
+Only in this SD image (not in the apt repository; they are updated with new image releases). See `/usr/share/doc/pomera-extras/README.ja.md`.
+
+- `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer, no network MIDI). Console or X (XFCE menu: Multimedia).
+- `tenmaho2`, `tenmaho3`: prototype games (a side-scrolling shooter and mahjong). Console only; they draw directly to the screen and stop with "表示に失敗" under X.
+- Sound is played through USB audio (checked with a Steinberg UR22C). The DM250 has a single USB port, so **a USB mouse connected through the same USB hub can cause noise in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.
+- Remove them with `sudo apt purge pomera-extras`.
+
+## ssh
+
+**ssh is off by default.** To use it, run on the Pomera (sudo asks for your password):
+
+```
+pomera-ssh on       # turn ssh on and show the address
+pomera-ssh off      # turn it off
+pomera-ssh status   # show the state
+```
+
+Logging in as root over ssh is not allowed (`PermitRootLogin no`).
+
+## Post-quantum cryptography defaults
+
+In this test release, the image's recommended default for encrypted connections is post-quantum cryptography (PQC). This may change before the final release.
+
+| Connection | Default in this image |
+|---|---|
+| ssh (the sshd server and the ssh client) | Key exchange is limited to post-quantum methods (mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com). The settings are in `/etc/ssh/sshd_config.d/20-pomera-pqc.conf` and `/etc/ssh/ssh_config.d/20-pomera-pqc.conf` |
+| TLS (software using OpenSSL) | Debian's default: the post-quantum hybrid X25519MLKEM768 is preferred, with a fallback to classical methods when the server does not support it |
+| TLS (software using GnuTLS, such as apt over HTTPS and wget) | No post-quantum key exchange (Debian's GnuTLS does not support it) |
+
+- ssh clients and servers without post-quantum key exchange (such as OpenSSH before 8.5) cannot connect.
+- To remove the limit, delete the two files. If ssh is on, restart the ssh server afterwards.
+
+```
+sudo rm /etc/ssh/sshd_config.d/20-pomera-pqc.conf /etc/ssh/ssh_config.d/20-pomera-pqc.conf
+sudo systemctl restart ssh
+```
+
+- To see which key exchange a connection used, connect from the client with `ssh -v` and look at the `kex: algorithm:` line.
+- The script [`tools/pqc_check.sh`](tools/pqc_check.sh) in this repository (not in the image) checks which connections use post-quantum cryptography. Copy it to the Pomera and run `bash pqc_check.sh`; it prints one line each for ssh, sshd and TLS (OpenSSL, GnuTLS) and changes no settings.
+
+## Updates
+
+**There are no automatic updates.** At login, the number of pending Debian security updates (forky-security on Debian 14) is shown (counted from the list of your last `apt update`; nothing is fetched automatically). On testing, many fixes arrive as ordinary updates, so update regularly even when the count is 0. To update, connect the cable and run:
+
+```
+sudo apt update && sudo apt full-upgrade
+```
+
+- Debian 14 is under development, so there are many updates, and a large upgrade takes a while.
+- FDTP is updated by this as well, from its own apt repository (https://yasoteien.github.io/fdtp-apt/). The Debian 14 build of FDTP comes from the `forky` suite of that repository.
+- The kernel and U-Boot are updated by this from the signed apt repository of yasoteien/pomera-kernel (https://yasoteien.github.io/pomera-kernel-apt/). A new kernel is tried once on the next boot and kept if it boots normally (see https://github.com/yasoteien/pomera-kernel). The kernel is the same package as on the Debian 13 image.
+- Our Mozc build (mozc-server, ibus-mozc, uim-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer) is updated from the `forky` suite of the same pomera-kernel apt repository. It is not in the `stable` suite used by the Debian 13 image.
+- If the battery runs out during an update, the next boot finishes the pending package setup. If that fails, a notice at login shows how to fix it.
+
+## Known issues
+
+### Checked on the real device with the Debian 14 test release
+
+Checked on a Pomera DM250 (kernel 7.3.9) on 16 December 2026:
+
+- Boot, Wi-Fi, DHCP (address, gateway and DNS), and the first-boot setup (including the Wi-Fi connection)
+- Post-quantum defaults: ssh (client and server) connects with post-quantum key exchange only, and OpenSSL TLS connected with X25519MLKEM768 to a server that supports it
+- Japanese input (Mozc 3.35) in both fbterm (uim-mozc) and XFCE (ibus-mozc); the Mozc settings tool opens
+- FDTP 1.18 (Debian 14 build) starts
+- `rmp-jukebox` (sound from USB audio and an external MIDI module), `tenmaho2`, `tenmaho3`, and px68k-pomera (up to the Human68k prompt)
+- Loading images (glycin; see "Remaining problems")
+- The XFCE wallpaper, task bar and Japanese input
+
+Not checked yet: mounting the internal memory and importing the built-in dictionary and ATOK proper nouns, the Mozc candidate window (mozc-renderer), and hibernation.
+
+### Problems that appeared on Debian 14 and are handled in the image
+
+- nmtui and other commands were missing: Debian 14 split them into other packages (network-manager-tui and others), so the Wi-Fi step of the first boot was skipped. The missing packages are now included.
+- Dozens of systemd preset failures were shown on the first boot: suppressed in the image.
+- No XFCE wallpaper: Debian 14's xfdesktop moved the default wallpaper, so a wallpaper is placed there.
+- No Japanese input in XFCE: Debian 14's im-config no longer starts ibus unless the session is known to be X11, so `startx` now marks the session as X11.
+- The XFCE task bar disappeared: on Debian 14 (Mesa 26), GLX on X11 cannot open the GPU device and the xfwm4 window manager exited. The settings for new users make xfwm4 use XPresent for its VBlank synchronisation instead.
+
+### Remaining problems
+
+- **Why GLX cannot open the GPU device is still unknown.** xfwm4 is worked around as above, but other applications that use GLX may be affected. Applications using EGL (such as `rmp-jukebox`) run on the GPU.
+- **Image loading (glycin) runs without a sandbox.** GTK on Debian 14 loads images in a separate sandboxed process (bubblewrap). The DM250 kernel has the needed feature (namespaces) turned off, so glycin falls back to running without a sandbox. Images are shown, and a warning is printed once when an application that handles images is started from a terminal.
+- **Software using GnuTLS (apt over HTTPS, wget and others) has no post-quantum key exchange.** This waits on Debian's GnuTLS.
+- **Debian 14 keeps changing until its release.** An `apt` upgrade can bring new problems not listed here.
+
+### Other changes
+
+- Debian 14 dropped `isc-dhcp-client`, which was not used. DHCP is done by NetworkManager's built-in client, as before, so nothing changes for you.
+
+### Notes shared with the Debian 13 image
+
+- **Wi-Fi is set up with nmtui.** Move between items with **Tab and the arrow keys**, and press Enter to choose (the screen does not show these keys). Run `nmtui` again to change the setting later.
+- **The DM250 Wi-Fi supports 2.4 GHz only.** 5 GHz access points do not appear.
+- Bluetooth is powered on from the start.
+- **The browser is NetSurf (a light browser).** Firefox is not included. If you install it (`sudo apt install firefox-esr`), one or two pages open, but it is slow (about 50 seconds per page; three pages take about 610 MB) and the 1 GB of memory runs short easily.
+- The SD card and the hibernation image (swap) are not encrypted. If you lose the card, assume its documents can be read.
+- The user is in the `input` group (FDTP reads the keyboard directly), so other programs running as the same user can also read key input.
+- The LocalSend browser receiving in FDTP is not encrypted (use it only on your own Wi-Fi).
+- The image contains binaries whose source is not published (`fdtp-dict` of FDTP, which reads the built-in dictionary; the extras `pomera-extras`; the Wi-Fi and Bluetooth firmware); see NOTICE.md.
+- Keep a backup of important documents outside the SD card.
+
+## Relation to the Debian 13 image
+
+- This is published in a separate repository from the stable Debian 13 image (https://github.com/yasoteien/pomera-dm250-image ).
+- Upgrading a Debian 13 card to Debian 14 with `apt` is not covered. To try Debian 14, write this image to another SD card.
+- After Debian 14 is released, the final image is planned to be published in the same repository as the Debian 13 image (pomera-dm250-image).
+- Please report problems in the Issues of this repository. It helps if you say whether the cause seems to be Debian 14 or this image.
+
+## Sources and licenses
+
+See [NOTICE.md](NOTICE.md). The change log is [CHANGELOG.md](CHANGELOG.md).

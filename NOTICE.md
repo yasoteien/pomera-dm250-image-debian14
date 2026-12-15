@@ -1,0 +1,117 @@
+# 中身の出典とライセンス（NOTICE）
+
+このイメージ（`pomera-dm250-forky-test-<版>.img.xz`）に入っている物の出典です。英語の要約は最後にあります。
+
+## 1. Debian のパッケージ
+
+- rootfs のパッケージは、Debian 14（forky、armhf。開発中の testing）の公式リポジトリ（forky・forky-updates・forky-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。下の 2・3・3a・6・6a の独自のパッケージ（カーネル、FDTP、Mozc、おまけ、X68000 エミュレータ）は除きます。
+- 入っているパッケージとバージョンは、イメージの中で `dpkg-query -W` で確認できます。それぞれのライセンスは、イメージの中の `/usr/share/doc/<パッケージ名>/copyright` にあります。
+- ソース: Debian のリポジトリから `apt-get source <パッケージ名>` で取得できます。同じバージョンは https://snapshot.debian.org/ からも取得できます。
+
+## 2. 独自のカーネルと U-Boot
+
+- Linux カーネル 7.3.9（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel 2026.12.15.1）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
+- ライセンス: カーネルとパッチは GPL-2.0、U-Boot は GPL-2.0+、スクリプトは GPL-2.0-or-later。詳しくは pomera-kernel の README と LICENSE を参照してください。デバイスツリーの出典も同じ README にあります。
+
+## 3. FDTP（Debian 14 用にビルドし直した物）
+
+- FDTP 1.18 の Debian 14 版（パッケージのバージョン `1.18-1+forky1`）を収録しています。ソースは https://github.com/yasoteien/fdtp のタグ `v1.18` に、このリポジトリの [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch) を当てた物です。Debian 14 の MuPDF 1.28 に合わせた 1 か所の変更（`pdf_rearrange_pages` の引数）で、機能は Debian 13 版の 1.18 と同じです。
+- ビルドの方法: Debian 14（armhf）の環境で、上のソースを `make` し、FDTP のリポジトリの `tools/make_deb.sh` でパッケージにしています。パッケージのバージョンを `1.18-1+forky1` にした項目を `debian/changelog` の先頭に足しています（パッケージの中の `/usr/share/doc/fdtp/changelog.Debian.gz`）。
+- ライセンスは FDTP 本体が AGPL-3.0-or-later です。詳しくはイメージの中の `/usr/share/doc/fdtp/copyright` にあります。
+- 同じパッケージに入っている `fdtp-dict`（純正の電子辞書を読むプログラム）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
+- 更新は FDTP の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）の suite `forky` から届きます。
+
+## 3a. Mozc（独自にビルドした物）
+
+Debian 14 の armhf 版には Mozc が無いため、独自にビルドした次のパッケージを収録しています。更新は pomera-kernel の apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）の suite `forky` から届きます。
+
+| パッケージ | バージョン | ソース |
+|---|---|---|
+| mozc-server・ibus-mozc・emacs-mozc-bin・mozc-utils-gui・mozc-renderer | 3.35.6354-0pomera1 | Mozc の上流 https://github.com/google/mozc のタグ `3.35.6354` を、変更せずに（パッチなしで）Bazel で armhf 向けにクロスコンパイルした物です。`-march=armv7-a -mfpu=neon-vfpv4 -mfloat-abi=hard` でビルドしているため、VFPv4 と NEON を持つ CPU（DM250 の RK3128 など）が必要です |
+| uim-mozc | 1:2.0.0-3pomera1 | Debian の uim 1:2.0.0-3 のソースを、armhf でもビルドするように変更した物です。変更は、`debian/control`（Build-Depends の 2 つのパッケージと uim-mozc の Architecture）と `debian/rules`（`MOZC_ARCHS`）に armhf を追加した、計 4 か所だけです |
+| mozc-data | 3.33.6133+ds1-0.3 | Debian 14 の物をそのまま使っています（アイコンのみ） |
+
+- Mozc のライセンスは BSD-3-Clause です。辞書のデータ（IPAdic 由来の物、用例辞書、郵便番号のデータなど）を含め、各パッケージの `/usr/share/doc/<パッケージ名>/copyright` に、出典とライセンスを書いています。静的にリンクしている abseil-cpp・protobuf のライセンスも同じファイルにあります。
+- uim のライセンスは、イメージの中の `/usr/share/doc/uim-mozc/copyright` にあります。
+
+## 4. Wi-Fi と Bluetooth のファームウェア
+
+- Wi-Fi 本体のファームウェアは Debian の `firmware-brcm80211`（non-free-firmware）です。
+- 基板の NVRAM（`brcmfmac43430-sdio.txt`）と Bluetooth の HCD（`BCM43430A1.hcd`）は、Armbian の firmware（https://github.com/armbian/firmware 、commit 2a9e1c19460401443267926181191d57e3ff175d）から取り、sha256 で照合して置いています。入手元と sha256 はイメージの中の `/usr/share/doc/pomera-image-firmware/NOTICE` にあります。
+
+## 5. SD カード先頭のブートローダー
+
+SD カードのセクタ 64〜199（69632 バイト）に、Rockchip の DRAM 初期化バイナリと miniloader（8MiB に置いた U-Boot を読む物）を配置しています。Rockchip が公開している rockchip-linux/rkbin のコンポーネントから、U-Boot の `mkimage -n rk3128 -T rksd` で生成したバイナリです。ほかで配布されているイメージのコンポーネントは使っていません。
+
+| コンポーネント | rkbin の中の場所 | sha256 |
+|---|---|---|
+| DDR の初期化 | `bin/rk31/RK3128_DDR_300M_V2.04.bin` | 0251159c…（全桁: 0251159cdbec4b2ece18f78954e9418829d9d79d46d084c542bdbe3e74869b3b） |
+| miniloader | `bin/rk31/rk312xminiloaderall.bin` | 18969550…（全桁: 18969550f479d99aeac85084da4df6f3fd1dcdfee5b63c7058ccd5a3af15eb9b） |
+| 生成したバイナリ（セクタ 64〜199） | — | f41b3ee5…（全桁: f41b3ee590360499321991a5fbef850d70b96e6d6d71a1b4a9f2cfde416a89e3） |
+
+- 入手元: https://github.com/rockchip-linux/rkbin の commit 97bcee07（2015-05-15、`RKBOOT/RK3128MINIALL.ini` の VERSION 2.20 が指す物）。
+- rkbin の LICENSE の要点: 使用・複製・配布を許し、逆コンパイル等と、著作権の表示を消す事を禁じています。この LICENSE が rkbin に入ったのは 2023-07-17 で、上の 2 つのコンポーネントはそれより前にリポジトリのツリーから削除されているため、本ライセンスが適用されるかは不明です（コンポーネントは今も rkbin の公開リポジトリの履歴から入手できます）。
+- rkbin の LICENSE の全文:
+
+```text
+Copyright © 2017-2023, Rockchip Electronics Co., Ltd. All rights reserved.
+
+BY DOWNLOADING, COPYING, SAVING OR OTHERWISE USING THIS SOFTWARE, YOU
+ACKNOWLEDGE THAT YOU AGREE THE SOFTWARE RECEIVED FROM ROCKCHIP IS PROVIDED TO
+YOU ON AN "AS IS" BASIS and ROCKCHIP DISCLAIMS ANY AND ALL WARRANTIES AND
+REPRESENTATIONS WITH RESPECT TO SUCH SOFTWARE, WHETHER EXPRESS, IMPLIED,
+STATUTORY OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF
+TITLE, NON-INFRINGEMENT, MERCHANTABILITY, SATISFACTORY QUALITY, ACCURACY OR
+FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT SHALL ROCKCHIP BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Rockchip hereby grants to you a non-exclusive license (a) to use, copy,
+distribute the Software; (b) to modify any source code as part of Software (if
+any) and sublicense, distribute such modifications.
+Except as expressly authorized by Rockchip in writing, you may NOT:
+(a) decompile, reverse-engineer, disassemble, or attempt to derive any source
+code from the Software;
+(b) remove or obscure any copyright, patent, or trademark statement or notices
+contained in the Software.
+```
+
+（2026-11-23 に https://github.com/rockchip-linux/rkbin の LICENSE をそのまま載せた物）
+
+
+## 6. おまけ（pomera-extras）
+
+- `/opt/rmp-jukebox`（Retro MIDI Player の Pomera 版）と `/opt/tenmaho`（転生魔法少女は忙しい 第2章・第3章の試作版。実行ファイル・シナリオ・絵・曲・声）は、yasoteien の著作物です。ソースは含みません。**この SD イメージの一部としてだけ配布します。イメージの外での再配布はお断りします。** 曲は Google の Lyria、声は Irodori-TTS（モデルは MIT）で作り、編集した物です。
+- tenmaho の実行ファイルは Rust の crate を静的リンクしています。各 crate のライセンスとライセンス本文は `/usr/share/doc/pomera-extras/rust-crates/` にあります（MIT・Apache-2.0・Zlib・0BSD のいずれか）。
+- 詳しくは `/usr/share/doc/pomera-extras/copyright` を見てください。
+
+## 6a. X68000 エミュレータ（px68k-pomera）
+
+- `/usr/lib/px68k-pomera`（下記の `system/` を除く）・`/usr/bin/{px68k-pomera,drmhz,x68,x68-get}` は px68k-pomera（https://github.com/yasoteien/px68k-pomera ）のファイルで、ライセンスは GPL-2.0 です。ソースコードは同じリポジトリにあります。px68k-pomera に含まれる FM 音源の実装 fmgen には独自のライセンス条件があり、その README を `/usr/share/doc/px68k-pomera/fmgen-readme.txt` に原文のまま同梱しています。
+- `/usr/lib/px68k-pomera/system/` の IPL-ROM・CGROM・Human68k 3.02 は、シャープ株式会社ほか権利者各社が無償公開したソフトウェアです。利用条件は同じディレクトリの `許諾条件.txt` のとおりで、シャープ X シリーズとそのエミュレータ上でのみ利用でき、営利目的での利用は禁止されています。
+- 詳しくは `/usr/share/doc/px68k-pomera/README.md` を見てください。
+
+## 7. Mozc のキー割り当て
+
+- ユーザーの Mozc の初期設定（`/etc/skel/.config/mozc/config1.db`）は、Mozc 2.29.5160.102 の `ms-ime.tsv`（Copyright 2010-2018 Google Inc.、BSD-3-Clause）に、Ctrl+Space による IME オン/オフを追加した割り当てになっています（Debian 13 版と同じファイルです）。Mozc の著作権表示とライセンス本文は `/usr/share/doc/mozc-data/copyright` 等にあります。
+
+## 8. このイメージ独自のスクリプトと設定
+
+初回起動のスクリプト（パーティション拡張・ユーザーと Wi-Fi の設定・内蔵メモリと辞書の設定）、`pomera-ssh`、`pomera-dpkg-recover`、ログインの案内、設定ファイル（耐量子暗号の ssh の設定を含む）、このリポジトリの `tools/pqc_check.sh` は、yasoteien が書いた物で、GPL-2.0-or-later です。イメージの中のスクリプトそのものがソースです（多くのファイルの先頭に SPDX の行があります）。
+
+---
+
+## Summary (English)
+
+- Debian packages: unmodified Debian 14 (forky, armhf; the testing distribution) packages from the official archive (`main`, `non-free-firmware`), except our own packages below. List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
+- Kernel 7.3.9 (pomera-kernel 2026.12.15.1), device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
+- The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
+- Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`.
+- The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
+- FDTP 1.18 rebuilt for Debian 14 (`1.18-1+forky1`, AGPL-3.0-or-later): the source is tag `v1.18` of https://github.com/yasoteien/fdtp plus [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch) in this repository (one change for MuPDF 1.28). It includes `fdtp-dict`, a separate binary whose source is not published. Updates come from the `forky` suite of https://yasoteien.github.io/fdtp-apt/.
+- Mozc 3.35.6354-0pomera1 (mozc-server, ibus-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer; BSD-3-Clause): upstream tag `3.35.6354` of https://github.com/google/mozc, unmodified, cross-built for armhf with Bazel (needs a CPU with VFPv4 and NEON). uim-mozc 1:2.0.0-3pomera1: Debian's uim 1:2.0.0-3 with armhf added in four places of `debian/control` and `debian/rules`. mozc-data is Debian's. Licenses and dictionary data sources are in `/usr/share/doc/<package>/copyright`. Updates come from the `forky` suite of https://yasoteien.github.io/pomera-kernel-apt/.
+- Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
+- Boot parts at sector 64: `RK3128_DDR_300M_V2.04.bin` and `rk312xminiloaderall.bin` from rockchip-linux/rkbin commit 97bcee07, packed with U-Boot `mkimage -n rk3128 -T rksd`. Hashes and the rkbin LICENSE are in section 5 above.
+- The image's own scripts and settings: GPL-2.0-or-later by yasoteien; the scripts in the image are the source.
