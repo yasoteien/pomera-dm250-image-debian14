@@ -4,7 +4,7 @@
 
 **普段使いには、安定版の Debian 13 版を使ってください:** https://github.com/yasoteien/pomera-dm250-image/releases/latest
 
-- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.9（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.18（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）。
+- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.10（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.20（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）。
 - Debian 14 の armhf 版には Mozc が無いため、Mozc 3.35（mozc-server・ibus-mozc・uim-mozc・設定画面・候補ウィンドウ）を独自にビルドして収録しています。
 - ssh の鍵交換は、既定で耐量子暗号（PQC）の方式だけに限定しています（下の「耐量子暗号（PQC）の既定の設定」）。
 - おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`（ゲームの試作版）。SD イメージにのみ収録しています（下の「おまけ」）。
@@ -12,7 +12,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.16（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.16 ）
+バージョン: 2026.12.20（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.20 ）
 
 ## テスト版について
 
@@ -32,21 +32,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.16.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.20.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.16.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.20.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-116dea5faa2823e04dcc31d6c22b19b2d0bdcaf2bf23d425745d863dd1e86696  pomera-dm250-forky-test-2026.12.16.img.xz
-bcc68636db288d74ad3a4a0729fcd015ab92243328c3c6d14a56285cfe2348e0  pomera-dm250-forky-test-2026.12.16.img
+dcccc6a00d0735e6b0b4c4a74646c558b40220e56ab1b0594c8bccdac932cad3  pomera-dm250-forky-test-2026.12.20.img.xz
+886744d76ae9abea3b0040fbcfee39e773c49d4d3a22913a2015e9cea0558927  pomera-dm250-forky-test-2026.12.20.img
 ```
 
 ## SD カードへの書き込み方法
@@ -57,7 +57,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.16.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.20.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -66,7 +66,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.16.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.20.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -76,7 +76,7 @@ xz -dc pomera-dm250-forky-test-2026.12.16.img.xz | sudo dd of=/dev/sdX bs=4M con
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.16.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.20.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
