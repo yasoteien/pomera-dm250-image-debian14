@@ -4,6 +4,41 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
+## [2026.12.23] - 2026-12-23
+
+**収録しているゲームを Debian 13 版（2026.12.23）にそろえた、Debian 14 のテスト版です。** おまけ（pomera-extras）に、「転生魔法少女は忙しい」の第4章（ローグライク）と第5章（2D 対戦格闘）を追加しました。
+
+- 書き込むファイルは `pomera-dm250-forky-test-2026.12.23.img.xz` です。8GB 以上の SD カードが必要です。書き込み方法と初回起動の手順は README を参照してください。
+- 収録している Linux 7.3 系カーネルは、kernel.org で longterm（LTS、長期サポート）に指定されました。サポートは 2028 年 10 月まで続く予定です（2026 年 12 月 23 日時点、[kernel.org のリリース一覧](https://www.kernel.org/category/releases.html)）。
+- カーネル（7.3.10）、FDTP（`1.21-1+forky1`）、`px68k-pomera` は 2026.12.22 版と同じです。
+
+### 追加
+
+- `tenmaho4`（転生魔法少女は忙しい 第4章、ローグライクの試作版）を追加しました。キーボードだけで遊べます。操作方法は H キーで開くヘルプで確認できます。終了するには、Esc キーで一時停止メニューを開き、「終わる」を選びます。
+- `tenmaho5`（転生魔法少女は忙しい 第5章、2D 対戦格闘の試作版）を追加しました。ゲームパッド（Logicool F310 の D モード）での操作を前提にしていますが、キーボードでも遊べます。操作方法は BACK ボタンか H キーで開く「遊び方」で確認できます。終了するには、タイトル画面で「終わる」を選びます。
+- どちらもコンソール（X を起動していない状態）で実行します。**実機での動作を確認したのは Debian 13 版で、Debian 14 版では実機での動作をまだ確認していません。**
+
+### 変更
+
+- `tenmaho2`・`tenmaho3`（おまけ）: 曲と効果音を Ogg Vorbis 形式に変換しました。SD カードからの読み込み量が減り、初回の読み込みが速くなります。曲の読み込み中は「NOW LOADING」を表示し、完了してからシーンを開始します。
+- `rmp-jukebox`（おまけ）: CPU の割り当てと優先度を見直し、曲データと WRD・SRY 画像の読み込みを、画面の描画とは別のスレッドで行うようにしました。終了時の MIDI 送信完了の待ち時間に上限を設けました。
+
+### 修正
+
+- `tenmaho2`・`tenmaho3`（おまけ）: 32 ビット環境で WAV ファイルの末尾を読み込む際に、位置の計算がオーバーフローする不具合を修正しました。
+
+### Debian 14 テスト版の 2026.12.22 以前を使っている方へ
+
+- おまけはイメージにのみ収録しているため、利用するには新しいイメージを書き込む必要があります。書き込むと SD カード内のデータはすべて消去されるため、事前にホームディレクトリの文書・設定・セーブデータなどをバックアップしてください。
+- カーネルと FDTP は、イメージを書き込み直さなくても `sudo apt update && sudo apt full-upgrade` のあとに再起動すると更新できます。2026.12.20 以前のバージョンから更新する場合は、下の 2026.12.22 版にある「Debian 14 テスト版の 2026.12.20 以前を使っている方へ」もお読みください。
+
+### English
+
+- The bundled games now match the Debian 13 image (2026.12.23): added `tenmaho4` (chapter 4, a roguelike prototype) and `tenmaho5` (chapter 5, a 2D fighting game prototype) of "Tensei Mahou Shoujo wa Isogashii". Run them on the console (not under X). `tenmaho5` is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. They were tested on a DM250 with the Debian 13 image, not yet with this Debian 14 image.
+- `tenmaho2` and `tenmaho3` use Ogg Vorbis for music and sound effects and load faster; `rmp-jukebox` moves song and WRD/SRY image loading off the drawing thread. Fixed an overflow when reading the end of a WAV file on 32-bit systems.
+- Linux 7.3 is now a longterm (LTS) series. The kernel (7.3.10), FDTP and `px68k-pomera` are the same as in 2026.12.22.
+- The extras come only with the image, so flash the new image to get them; back up your files first.
+
 ## [2026.12.22] - 2026-12-22
 
 **Debian 14 のテスト版です。SD カードから読み込んだデータが、エラー表示なしに壊れることがある不具合を修正したカーネルを収録しました。** Debian 14 テスト版の 2026.12.20 以前を使っている方は、下の「Debian 14 テスト版の 2026.12.20 以前を使っている方へ」の手順で更新してください（書き込み直す必要はありません）。

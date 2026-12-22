@@ -4,15 +4,15 @@
 
 **普段使いには、安定版の Debian 13 版を使ってください:** https://github.com/yasoteien/pomera-dm250-image/releases/latest
 
-- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.10（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.21（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）。
+- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.10（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.21（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）。
 - Debian 14 の armhf 版には Mozc が無いため、Mozc 3.35（mozc-server・ibus-mozc・uim-mozc・設定画面・候補ウィンドウ）を独自にビルドして収録しています。
 - ssh の鍵交換は、既定で耐量子暗号（PQC）の方式だけに限定しています（下の「耐量子暗号（PQC）の既定の設定」）。
-- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`（ゲームの試作版）。SD イメージにのみ収録しています（下の「おまけ」）。
+- おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`（ゲームの試作版）。SD イメージにのみ収録しています（下の「おまけ」）。
 - 対象は **DM250 の日本版だけ**です。US 版（DM250US）・DM200 では使わないでください。
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.22（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.22 ）
+バージョン: 2026.12.23（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.23 ）
 
 ## テスト版について
 
@@ -32,21 +32,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.22.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.23.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.22.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.23.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-6c964e94843c2f04ec4ebdd4a5952fd2307510f58e50ed43a8bb64db6d8381ce  pomera-dm250-forky-test-2026.12.22.img.xz
-fefb05bc69404267cd52366ef22a10b622141aa2ba5cd7dfaf762523f21ab952  pomera-dm250-forky-test-2026.12.22.img
+74cd9f06be12c0b97b7973cdf11dcb2b62a41bd5db1ae298cd21848808ee7188  pomera-dm250-forky-test-2026.12.23.img.xz
+f01ae370426d5ecb238fbf227e57ffa226229544a1c526fa14584cf550707266  pomera-dm250-forky-test-2026.12.23.img
 ```
 
 ## SD カードへの書き込み方法
@@ -57,7 +57,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.22.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.23.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -66,7 +66,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.22.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.23.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -76,7 +76,7 @@ xz -dc pomera-dm250-forky-test-2026.12.22.img.xz | sudo dd of=/dev/sdX bs=4M con
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.22.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.23.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -226,8 +226,10 @@ x68-get ch68        # 超連射 68K をダウンロードして起動できる�
 | `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生とネットワーク MIDI には非対応） | コンソール・X（メニューの「マルチメディア」） |
 | `tenmaho2` | 転生魔法少女は忙しい 第2章（横スクロールのシューティング）の試作版 | コンソールだけ |
 | `tenmaho3` | 転生魔法少女は忙しい 第3章（麻雀）の試作版 | コンソールだけ |
+| `tenmaho4` | 転生魔法少女は忙しい 第4章（ローグライク）の試作版。操作方法は H キーで開くヘルプで確認できる | コンソールだけ |
+| `tenmaho5` | 転生魔法少女は忙しい 第5章（2D 対戦格闘）の試作版。ゲームパッド（Logicool F310 の D モード）での操作を前提としているが、キーボードでも遊べる。操作方法は BACK ボタンか H キーで開く「遊び方」で確認できる | コンソールだけ |
 
-- `tenmaho2`・`tenmaho3` は画面に直接描画するため、X（XFCE）上では動作しません（「表示に失敗」と出て止まります）。X を終了してから起動してください。
+- `tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5` は画面に直接描画するため、X（XFCE）上では動作しません（「表示に失敗」と出て止まります）。X を終了してから起動してください。
 - 音は USB オーディオ出力（動作を確認したのは Steinberg UR22C）から出ます。DM250 の USB ポートは 1 つなので、**USB ハブで USB マウスも接続していると、音声にノイズが入る事があります。** 再生中は USB マウスを抜くか、Bluetooth マウスを使ってください。
 - 不要な場合は `sudo apt purge pomera-extras` で削除できます。
 
@@ -292,7 +294,7 @@ sudo apt update && sudo apt full-upgrade
 - 画像の読み込み（glycin。下の「残っている問題」）
 - XFCE の壁紙・タスクバー・日本語入力
 
-まだ確認していない項目: 内蔵メモリのマウントと、純正辞書・ATOK の固有名詞の取り込み、Mozc の候補ウィンドウ（mozc-renderer）の表示、ハイバネート。
+まだ確認していない項目: `tenmaho4`・`tenmaho5`（Debian 13 版では実機で確認済み）、内蔵メモリのマウントと、純正辞書・ATOK の固有名詞の取り込み、Mozc の候補ウィンドウ（mozc-renderer）の表示、ハイバネート。
 
 ### Debian 14 で起き、イメージ側で対処した問題
 
