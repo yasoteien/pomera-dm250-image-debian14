@@ -32,7 +32,7 @@ only_pq() { # カンマ区切りの鍵交換の一覧が、耐量子の方式だ
 # ssh（クライアント）
 if command -v ssh >/dev/null; then
 	kex=$(ssh -G localhost 2>/dev/null | awk 'tolower($1) == "kexalgorithms" { print $2 }')
-	if bad=$(only_pq "$kex" 2>&1); then say OK "ssh（クライアント）: 耐量子の鍵交換だけ（$kex）"
+	if bad=$(only_pq "$kex" 2>&1); then say OK "ssh（クライアント）: 耐量子の鍵交換だけ（${kex}）"
 	else say NG "ssh（クライアント）: 耐量子でない鍵交換が含まれる:$bad"; fi
 else say NA "ssh（クライアント）: ssh がインストールされていない"; fi
 
@@ -40,7 +40,7 @@ else say NA "ssh（クライアント）: ssh がインストールされてい�
 if command -v sshd >/dev/null || [ -x /usr/sbin/sshd ]; then
 	if out=$(sudo -n /usr/sbin/sshd -T 2>/dev/null); then
 		kex=$(printf '%s\n' "$out" | awk 'tolower($1) == "kexalgorithms" { print $2 }')
-		if bad=$(only_pq "$kex" 2>&1); then say OK "sshd（サーバー）: 耐量子の鍵交換だけ（$kex）"
+		if bad=$(only_pq "$kex" 2>&1); then say OK "sshd（サーバー）: 耐量子の鍵交換だけ（${kex}）"
 		else say NG "sshd（サーバー）: 耐量子でない鍵交換が含まれる:$bad"; fi
 	else say NA "sshd（サーバー）: sudo -n で sshd -T を実行できない（sudo /usr/sbin/sshd -T | grep -i kexalgorithms で確認する）"; fi
 else say NA "sshd（サーバー）: sshd がインストールされていない"; fi
