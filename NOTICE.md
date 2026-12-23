@@ -4,7 +4,7 @@
 
 ## 1. Debian のパッケージ
 
-- rootfs のパッケージは、Debian 14（forky、armhf。開発中の testing）の公式リポジトリ（forky・forky-updates・forky-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。下の 2・3・3a・6・6a の独自のパッケージ（カーネル、FDTP、Mozc、おまけ、X68000 エミュレータ）は除きます。
+- rootfs のパッケージは、Debian 14（forky、armhf。開発中の testing）の公式リポジトリ（forky・forky-updates・forky-security の `main` と `non-free-firmware`）からインストールした物で、中身は変えていません。下の 2・3・3a・6・6a・6b の独自のパッケージ（カーネル、FDTP、Mozc、おまけ、X68000 エミュレータ、pomera-stock）は除きます。
 - 入っているパッケージとバージョンは、イメージの中で `dpkg-query -W` で確認できます。それぞれのライセンスは、イメージの中の `/usr/share/doc/<パッケージ名>/copyright` にあります。
 - ソース: Debian のリポジトリから `apt-get source <パッケージ名>` で取得できます。同じバージョンは https://snapshot.debian.org/ からも取得できます。
 
@@ -15,8 +15,8 @@
 
 ## 3. FDTP（Debian 14 用にビルドし直した物）
 
-- FDTP 1.21 の Debian 14 版（パッケージのバージョン `1.21-1+forky1`）を収録しています。ソースは https://github.com/yasoteien/fdtp のタグ `v1.21` のままです（Debian 14 の MuPDF 1.28 への対応は、1.19 から FDTP 本体に入っています）。Debian 13 版の 1.21 と、ビルドに使ったライブラリだけが違います。2026.12.16 版で使った 1.18 用の変更は [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch) に残しています。
-- ビルドの方法: Debian 14（armhf）の環境で、上のソースを `make` し、FDTP のリポジトリの `tools/make_deb.sh` でパッケージにしています。パッケージのバージョンを `1.21-1+forky1` にした項目を `debian/changelog` の先頭に足しています（パッケージの中の `/usr/share/doc/fdtp/changelog.Debian.gz`）。
+- FDTP 1.22 の Debian 14 版（パッケージのバージョン `1.22-1+forky1`）を収録しています。ソースは https://github.com/yasoteien/fdtp のタグ `v1.22` のままです（Debian 14 の MuPDF 1.28 への対応は、1.19 から FDTP 本体に入っています）。Debian 13 版の 1.22 と、ビルドに使ったライブラリだけが違います。2026.12.16 版で使った 1.18 用の変更は [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch) に残しています。
+- ビルドの方法: Debian 14（armhf）の環境で、上のソースを `make` し、FDTP のリポジトリの `tools/make_deb.sh` でパッケージにしています。パッケージのバージョンを `1.22-1+forky1` にした項目を `debian/changelog` の先頭に足しています（パッケージの中の `/usr/share/doc/fdtp/changelog.Debian.gz`）。
 - ライセンスは FDTP 本体が AGPL-3.0-or-later です。詳しくはイメージの中の `/usr/share/doc/fdtp/copyright` にあります。
 - 同じパッケージに入っている `fdtp-dict`（純正の電子辞書を読むプログラム）は、ソースを公開していないバイナリです。FDTP の本体とは別のプログラムで、ライセンスも別です（同じ copyright のファイルに書いています）。
 - 更新は FDTP の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）の suite `forky` から届きます。
@@ -94,6 +94,11 @@ contained in the Software.
 - `/usr/lib/px68k-pomera/system/` の IPL-ROM・CGROM・Human68k 3.02 は、シャープ株式会社ほか権利者各社が無償公開したソフトウェアです。利用条件は同じディレクトリの `許諾条件.txt` のとおりで、シャープ X シリーズとそのエミュレータ上でのみ利用でき、営利目的での利用は禁止されています。
 - 詳しくは `/usr/share/doc/px68k-pomera/README.md` を見てください。
 
+## 6b. 純正エディタを開くパッケージ（pomera-stock）
+
+- pomera-stock 1.0.1（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
+- **純正エディタ・ATOK・電子辞書・フォントは、このイメージには含まれていません。** 初回起動の時に、お使いの本体の内蔵メモリから `/var/lib/pomera-stock` に読み取ります。それらの権利は各権利者にあります。第三者に渡さないでください。
+
 ## 7. Mozc のキー割り当て
 
 - ユーザーの Mozc の初期設定（`/etc/skel/.config/mozc/config1.db`）は、Mozc 2.29.5160.102 の `ms-ime.tsv`（Copyright 2010-2018 Google Inc.、BSD-3-Clause）に、Ctrl+Space による IME オン/オフを追加した割り当てになっています（Debian 13 版と同じファイルです）。Mozc の著作権表示とライセンス本文は `/usr/share/doc/mozc-data/copyright` 等にあります。
@@ -111,7 +116,8 @@ contained in the Software.
 - The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
 - Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
-- FDTP 1.21 rebuilt for Debian 14 (`1.21-1+forky1`, AGPL-3.0-or-later): the source is tag `v1.21` of https://github.com/yasoteien/fdtp, unchanged (support for MuPDF 1.28 has been in FDTP itself since 1.19); only the libraries it was built against differ from the Debian 13 build. The change used for 1.18 in 2026.12.16 is kept as [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch). The package includes `fdtp-dict`, a separate binary whose source is not published. Updates come from the `forky` suite of https://yasoteien.github.io/fdtp-apt/.
+- pomera-stock 1.0.1 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
+- FDTP 1.22 rebuilt for Debian 14 (`1.22-1+forky1`, AGPL-3.0-or-later): the source is tag `v1.22` of https://github.com/yasoteien/fdtp, unchanged (support for MuPDF 1.28 has been in FDTP itself since 1.19); only the libraries it was built against differ from the Debian 13 build. The change used for 1.18 in 2026.12.16 is kept as [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch). The package includes `fdtp-dict`, a separate binary whose source is not published. Updates come from the `forky` suite of https://yasoteien.github.io/fdtp-apt/.
 - Mozc 3.35.6354-0pomera1 (mozc-server, ibus-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer; BSD-3-Clause): upstream tag `3.35.6354` of https://github.com/google/mozc, unmodified, cross-built for armhf with Bazel (needs a CPU with VFPv4 and NEON). uim-mozc 1:2.0.0-3pomera1: Debian's uim 1:2.0.0-3 with armhf added in four places of `debian/control` and `debian/rules`. mozc-data is Debian's. Licenses and dictionary data sources are in `/usr/share/doc/<package>/copyright`. Updates come from the `forky` suite of https://yasoteien.github.io/pomera-kernel-apt/.
 - Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
 - Boot parts at sector 64: `RK3128_DDR_300M_V2.04.bin` and `rk312xminiloaderall.bin` from rockchip-linux/rkbin commit 97bcee07, packed with U-Boot `mkimage -n rk3128 -T rksd`. Hashes and the rkbin LICENSE are in section 5 above.

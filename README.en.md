@@ -6,7 +6,7 @@ A test release of an SD card image that runs Debian 14 (forky) on the King Jim P
 
 The Japanese README ([README.md](README.md)) is the authoritative version.
 
-- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.10 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, and FDTP 1.21 (a writing tool, rebuilt for Debian 14, with the recommended settings applied).
+- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.10 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, FDTP 1.22 (a writing tool, rebuilt for Debian 14, with the recommended settings applied), and pomera-stock (runs the DM250's own editor and ATOK from the Debian console; no stock files are included).
 - Debian 14 has no Mozc for armhf, so Mozc 3.35 (mozc-server, ibus-mozc, uim-mozc, the settings tool and the candidate window) is built by us and included.
 - ssh key exchange is limited to post-quantum (PQC) methods by default (see "Post-quantum cryptography defaults").
 - Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3`/`tenmaho4`/`tenmaho5` (prototype games). They are only in the SD image (see "Extras").
@@ -14,7 +14,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read "About this test release" and the disclaimer below first.
 
-Version: 2026.12.23 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.23 )
+Version: 2026.12.23.1 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.23.1 )
 
 ## About this test release
 
@@ -34,21 +34,21 @@ Version: 2026.12.23 (Release: https://github.com/yasoteien/pomera-dm250-image-de
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-forky-test-2026.12.23.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-forky-test-2026.12.23.1.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.23.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.23.1.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-74cd9f06be12c0b97b7973cdf11dcb2b62a41bd5db1ae298cd21848808ee7188  pomera-dm250-forky-test-2026.12.23.img.xz
-f01ae370426d5ecb238fbf227e57ffa226229544a1c526fa14584cf550707266  pomera-dm250-forky-test-2026.12.23.img
+51624458386b45d0f1a168d0ccbecf874c71107a7fd229db947d6dd8f4aaab8e  pomera-dm250-forky-test-2026.12.23.1.img.xz
+b45f8d2d00c9887f22cb7ece44a613ee1a1362b9fa7c595095d4747bdf1392df  pomera-dm250-forky-test-2026.12.23.1.img
 ```
 
 ## Writing the SD card
@@ -59,7 +59,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.23.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.23.1.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -68,7 +68,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-forky-test-2026.12.23.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -78,7 +78,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.23.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -92,7 +92,8 @@ Insert the card into the DM250 and power on.
 2. A Japanese screen asks for:
    - a user name and password (**there is no shared default password**; only the one you set here works; see "Password and root" below),
    - whether to connect to Wi-Fi (nmtui opens; see "Known issues").
-3. Then the login prompt appears. After logging in, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
+3. The internal memory, the stock dictionaries and the stock editor are set up automatically (about 6 minutes). Do not power off until it finishes.
+4. Then the login prompt appears. After logging in, `pomera` opens the stock editor, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
 
 Right after the first login, a USB audio message (`usb_set_interface failed (-110)`) may appear on the screen. Sound still works.
 
@@ -196,13 +197,17 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 
 ### Main software included
 
-- Writing: FDTP, vim, emacs, nkf
+- Writing: FDTP, pomera-stock (the stock editor), vim, emacs, nkf
 - Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
 - Archives: zip, unzip, unar, lhasa, bzip2
 - Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
 - XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
 - Audio: fluidsynth, alsa-utils
 - Emulator: px68k-pomera (X68000)
+
+## The stock editor and ATOK (pomera-stock)
+
+`pomera` on the text console opens the DM250's own editor with ATOK, without a reboot; `Alt+Esc` returns to Debian (the editor's own menu item 編集終了 only closes the document). `pomera FILE` opens a document, and `Alt+e` in FDTP does the same. No stock files are in this image: they are read from your own unit's internal memory at the first boot and stored in `/var/lib/pomera-stock` (about 175 MB). Do not give that SD card, or copies of it, to others. If the automatic setup did not work, run `sudo pomera-stock-setup`. See the [pomera-stock README](https://github.com/yasoteien/pomera-stock/blob/main/README.en.md). **It has not been checked on a DM250 with this Debian 14 image yet** (it has with Debian 13).
 
 ## X68000 emulator (px68k-pomera)
 
@@ -283,7 +288,7 @@ Checked on a Pomera DM250 (kernel 7.3.9) on 16 December 2026:
 - Loading images (glycin; see "Remaining problems")
 - The XFCE wallpaper, task bar and Japanese input
 
-Not checked yet: `tenmaho4` and `tenmaho5` (checked on a DM250 with the Debian 13 image), mounting the internal memory and importing the built-in dictionary and ATOK proper nouns, the Mozc candidate window (mozc-renderer), and hibernation.
+Not checked yet: pomera-stock (the stock editor), `tenmaho4` and `tenmaho5` (checked on a DM250 with the Debian 13 image), mounting the internal memory and importing the built-in dictionary and ATOK proper nouns, the Mozc candidate window (mozc-renderer), and hibernation.
 
 ### Problems that appeared on Debian 14 and are handled in the image
 

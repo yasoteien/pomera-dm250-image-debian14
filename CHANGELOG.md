@@ -4,6 +4,38 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
+## [2026.12.23.1] - 2026-12-23
+
+**ポメラ本体の純正エディタと ATOK を、Debian のコンソールから使えるようにした、Debian 14 のテスト版です。** 初回起動の時に自動で設定され、ログインして `pomera` と入力すると純正エディタが開きます。
+
+- 書き込むファイルは `pomera-dm250-forky-test-2026.12.23.1.img.xz` です。8GB 以上の SD カードが必要です。書き込み方法と初回起動の手順は README を参照してください。
+- **pomera-stock の動作を実機で確認したのは Debian 13 版です。Debian 14 では、まだ実機で確認していません。**
+
+### 追加
+
+- `pomera-stock` 1.0.1 を追加しました。`pomera` で純正エディタを開き、Alt+Esc で Debian に戻ります。純正のファイルはイメージに含まれておらず、初回起動の時に、お使いの本体の内蔵メモリから読み取ります。そのため、初回起動の設定にかかる時間が 5 分ほど長くなりました。
+
+### 変更
+
+- FDTP を 1.22 の Debian 14 版（`1.22-1+forky1`）に更新しました。Alt+e で文書を純正エディタで開けます。Ctrl+e の外部エディタは、装丁本モードからも使えます。
+
+### Debian 14 テスト版の 2026.12.23 以前を使っている方へ
+
+- イメージを書き込み直す必要はありません。次のコマンドで同じ機能を追加できます。`sudo pomera-stock-setup` は最初に 1 回だけ実行します（5 分ほど）。
+
+```
+sudo apt update
+sudo apt full-upgrade
+sudo apt install pomera-stock
+sudo pomera-stock-setup
+```
+
+### English
+
+- Added `pomera-stock` 1.0.1: `pomera` on the console opens the DM250's own editor with ATOK, and `Alt+Esc` returns to Debian. No stock files are in the image; they are read from your own unit at the first boot, which now takes about 5 minutes longer. Checked on a DM250 with Debian 13, not yet with Debian 14.
+- FDTP 1.22 rebuilt for Debian 14 (`1.22-1+forky1`): `Alt+e` opens a document in the stock editor.
+- No need to rewrite the card: `sudo apt update && sudo apt full-upgrade && sudo apt install pomera-stock && sudo pomera-stock-setup` adds the same to earlier images.
+
 ## [2026.12.23] - 2026-12-23
 
 **収録しているゲームを Debian 13 版（2026.12.23）にそろえた、Debian 14 のテスト版です。** おまけ（pomera-extras）に、「転生魔法少女は忙しい」の第4章（ローグライク）と第5章（2D 対戦格闘）を追加しました。
