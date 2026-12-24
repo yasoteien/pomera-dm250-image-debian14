@@ -4,6 +4,37 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
+## [2026.12.24.1] - 2026-12-24
+
+**今後、純正ファームウェアの新しいバージョンが公開されても、純正エディタの初回設定がなるべく止まらないようにした版です。** 2026.12.24 で純正エディタを使えている方は、更新を急ぐ必要はありません。
+
+- 書き込むファイルは `pomera-dm250-forky-test-2026.12.24.1.img.xz` です。8GB 以上の SD カードが必要です。書き込み方法と初回起動の手順は README を参照してください。
+- **純正エディタ（`pomera-stock`）の動作を実機で確認したのは Debian 13 版です。Debian 14 では、まだ実機で確認していません。**
+
+### 変更
+
+- `pomera-stock` を 1.0.3 に更新しました。純正 OS のシステムファイルが確認済みのものと違っていても、注意を表示したうえで設定を続けます。純正エディタそのものが確認済みのものと違う場合や、必要なライブラリが足りない場合は中止します。
+- カーネルやほかのパッケージは、2026.12.24 と同じです。
+
+### Debian 14 テスト版の 2026.12.24 以前のバージョンを使っている方へ
+
+- イメージを書き込み直す必要はありません。次のコマンドで更新できます。
+
+```
+sudo apt update
+sudo apt full-upgrade
+```
+
+### 確認していないこと
+
+- このイメージを SD カードに書き込み、初回起動時の自動設定が完了するかどうかは、実機では確認していません。自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。
+
+### English
+
+- `pomera-stock` 1.0.3: when a later stock firmware changes the stock OS root file system, the setup now shows a note and goes on instead of stopping. It still stops when the stock editor itself is a different build or a library it needs is missing.
+- The kernel and the other packages are the same as in 2026.12.24. No need to rewrite the card: `sudo apt update && sudo apt full-upgrade`. If the editor already works, there is no hurry to update.
+- Not verified on the machine: `pomera-stock` itself with Debian 14 (it was checked with Debian 13), and the automatic setup at the first boot from this image. If the setup did not work, run `sudo pomera-stock-setup` after logging in.
+
 ## [2026.12.24] - 2026-12-24
 
 **ポメラの純正ファームウェアのバージョンが Ver.1.1.0.0 以外の場合に、純正エディタを使えない不具合を修正しました。** Ver.1.2.0.0、1.3.0.0、1.4.0.0 と、一度もアップデートしていない本体でも、純正エディタと ATOK を Debian のコンソールから使えるようになります。
