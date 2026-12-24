@@ -38,7 +38,7 @@
 
 ### 問題があった場合
 
-- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1)か、Debian 13 版を使ってください。
+- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[Debian 13 版](https://github.com/yasoteien/pomera-dm250-image/releases/latest)を使ってください。
 
 ### English
 
@@ -47,7 +47,7 @@
 - The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
 - Leftover development comments were removed from the executables and data files of `tenmaho2` to `tenmaho6`. The games themselves are unchanged.
 - Not verified on the machine: this Debian 14 test image has not been booted on a DM250 yet. With Debian 13, booting, the automatic setup, the stock editor and starting `tenmaho2` to `tenmaho6` were checked with a test image made before the comments were removed.
-- If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1) or the Debian 13 image.
+- If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use the [Debian 13 image](https://github.com/yasoteien/pomera-dm250-image/releases/latest).
 
 ## [2026.12.24.1] - 2026-12-24
 
