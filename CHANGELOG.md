@@ -4,11 +4,11 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
-## [2026.12.25] - 2026-12-25
+## [2026.12.25.1] - 2026-12-25
 
 **おまけ（pomera-extras）に、「転生魔法少女は忙しい」第6章（RPG）を追加しました。**
 
-- 書き込むファイルは `pomera-dm250-forky-test-2026.12.25.img.xz` です。8GB 以上の SD カードが必要です。書き込み方法と初回起動の手順は README を参照してください。
+- 書き込むファイルは `pomera-dm250-forky-test-2026.12.25.1.img.xz` です。8GB 以上の SD カードが必要です。書き込み方法と初回起動の手順は README を参照してください。
 - **第6章の動作を実機で確認したのは Debian 13 です。Debian 14 では、まだ実機で確認していません。**
 
 ### 追加
@@ -23,6 +23,7 @@
 ### 変更
 
 - `tenmaho6` が曲や画像のデータをメモリに固定できるように、`audio` グループのメモリロックの上限を 512MB に設定しました（`/etc/security/limits.d/91-pomera-memlock.conf`）。メモリに余裕がない時でも、音が途切れにくくなります。
+- `tenmaho2`〜`tenmaho6` の実行ファイルとデータファイルから、制作用の注釈を取り除きました（ゲームの内容は変わりません）。
 - カーネル（7.3.11）、FDTP、`pomera-stock`、`px68k-pomera` は 2026.12.24.1 と同じです。
 
 ### 2026.12.24.1 以前のバージョンを使っている方へ
@@ -33,18 +34,19 @@
 ### 確認していないこと
 
 - **この Debian 14 テスト版のイメージは、SD カードに書き込んで起動する確認を、まだ実機で行っていません。** 初回起動時の自動設定、純正エディタ、第6章も、Debian 14 では実機で確認していません。
-- 同じ内容を追加した Debian 13 版（2026.12.25）では、起動、初回起動時の自動設定、純正エディタ、`tenmaho2`〜`tenmaho6` の起動を、実機で確認しています（2026 年 12 月 24 日）。
+- Debian 13 版では、起動、初回起動時の自動設定、純正エディタ、`tenmaho2`〜`tenmaho6` の起動を、確認用のイメージを使って実機で確認しています（2026 年 12 月 24 日。制作用の注釈を取り除く前のもの）。
 
 ### 問題があった場合
 
-- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1) か、Debian 13 版を使ってください。
+- 純正エディタを自動で設定できなかった場合は、ログインしてから `sudo pomera-stock-setup` を実行してください。そのほかの問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1)か、Debian 13 版を使ってください。
 
 ### English
 
 - Added `tenmaho6` to the extras: chapter 6 of "Tensei Mahou Shoujo wa Isogashii" (an RPG prototype). Run `tenmaho6` on the console (not under X). It is designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Press BACK or H for help. "NOW LOADING" is shown for about 20 seconds after the start while the music and images are read. To quit, pause with START or Esc, return to the chapter entrance and choose "終わる". The iPhone/iPad version of chapter 6 (version 6.0.0) has been submitted for App Store review (as of December 24, 2026).
 - The `audio` group may now lock up to 512 MB of memory, so that the game can keep its music and images in memory.
 - The kernel (Linux 7.3.11), FDTP, `pomera-stock` and `px68k-pomera` are the same as in 2026.12.24.1. The extras are only in the image; writing a new image replaces everything on the SD card, so back up your home directory first.
-- Not verified on the machine: this Debian 14 test image has not been booted on a DM250 yet, so the automatic setup at the first boot, the stock editor and `tenmaho6` have not been checked with Debian 14. The Debian 13 image 2026.12.25, which got the same additions, was checked on a DM250 (booting, the automatic setup, the stock editor and starting `tenmaho2` to `tenmaho6`).
+- Leftover development comments were removed from the executables and data files of `tenmaho2` to `tenmaho6`. The games themselves are unchanged.
+- Not verified on the machine: this Debian 14 test image has not been booted on a DM250 yet. With Debian 13, booting, the automatic setup, the stock editor and starting `tenmaho2` to `tenmaho6` were checked with a test image made before the comments were removed.
 - If the stock editor was not set up, run `sudo pomera-stock-setup` after logging in. If you have another problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1) or the Debian 13 image.
 
 ## [2026.12.24.1] - 2026-12-24
