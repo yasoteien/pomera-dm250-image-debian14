@@ -6,7 +6,7 @@ A test release of an SD card image that runs Debian 14 (forky) on the King Jim P
 
 The Japanese README ([README.md](README.md)) is the authoritative version.
 
-- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.10 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, FDTP 1.22 (a writing tool, rebuilt for Debian 14, with the recommended settings applied), and pomera-stock (runs the DM250's own editor and ATOK from the Debian console; no stock files are included).
+- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.11 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, FDTP 1.22 (a writing tool, rebuilt for Debian 14, with the recommended settings applied), and pomera-stock (runs the DM250's own editor and ATOK from the Debian console; no stock files are included).
 - Debian 14 has no Mozc for armhf, so Mozc 3.35 (mozc-server, ibus-mozc, uim-mozc, the settings tool and the candidate window) is built by us and included.
 - ssh key exchange is limited to post-quantum (PQC) methods by default (see "Post-quantum cryptography defaults").
 - Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3`/`tenmaho4`/`tenmaho5` (prototype games). They are only in the SD image (see "Extras").
@@ -14,7 +14,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read "About this test release" and the disclaimer below first.
 
-Version: 2026.12.23.1 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.23.1 )
+Version: 2026.12.24 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24 )
 
 ## About this test release
 
@@ -34,21 +34,21 @@ Version: 2026.12.23.1 (Release: https://github.com/yasoteien/pomera-dm250-image-
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-forky-test-2026.12.23.1.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-forky-test-2026.12.24.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.23.1.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.24.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-51624458386b45d0f1a168d0ccbecf874c71107a7fd229db947d6dd8f4aaab8e  pomera-dm250-forky-test-2026.12.23.1.img.xz
-b45f8d2d00c9887f22cb7ece44a613ee1a1362b9fa7c595095d4747bdf1392df  pomera-dm250-forky-test-2026.12.23.1.img
+977468d1a70f9be90b8e957a4bfe04ad74607a9ee5bc088a5e844b292e56d2e4  pomera-dm250-forky-test-2026.12.24.img.xz
+0e50277e03eece51dce11484262632db159403d286c4612037ae0a99c8d65efb  pomera-dm250-forky-test-2026.12.24.img
 ```
 
 ## Writing the SD card
@@ -59,7 +59,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.23.1.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.24.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -68,7 +68,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.24.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -78,7 +78,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.24.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 

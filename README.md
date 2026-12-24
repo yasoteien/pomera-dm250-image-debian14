@@ -4,7 +4,7 @@
 
 **普段使いには、安定版の Debian 13 版を使ってください:** https://github.com/yasoteien/pomera-dm250-image/releases/latest
 
-- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.10（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.22（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
+- 中身: Debian 14（forky、armhf。開発中の testing）、独自にビルドした Linux カーネル 7.3.11（LTS〔長期サポート〕版の Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel）と U-Boot、日本語の表示と入力（ja_JP.UTF-8・日本語のフォント・Mozc 3.35・DM250 の JIS 配列。XFCE と fbterm のどちらも半角/全角と Ctrl+Space で切り替え）、XFCE、FDTP 1.22（文章を書くためのツール。Debian 14 用にビルドし直した物。推奨設定を適用済み）、pomera-stock（本体の純正エディタと ATOK を Debian のコンソールから使うためのパッケージ。純正のファイルは含みません）。
 - Debian 14 の armhf 版には Mozc が無いため、Mozc 3.35（mozc-server・ibus-mozc・uim-mozc・設定画面・候補ウィンドウ）を独自にビルドして収録しています。
 - ssh の鍵交換は、既定で耐量子暗号（PQC）の方式だけに限定しています（下の「耐量子暗号（PQC）の既定の設定」）。
 - おまけ: `rmp-jukebox`（USB の外部 MIDI 音源で MIDI・RCP などの曲を再生するプレーヤー）、`tenmaho2`・`tenmaho3`・`tenmaho4`・`tenmaho5`（ゲームの試作版）。SD イメージにのみ収録しています（下の「おまけ」）。
@@ -12,7 +12,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.23.1（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.23.1 ）
+バージョン: 2026.12.24（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24 ）
 
 ## テスト版について
 
@@ -32,21 +32,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.23.1.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.24.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.23.1.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.24.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-51624458386b45d0f1a168d0ccbecf874c71107a7fd229db947d6dd8f4aaab8e  pomera-dm250-forky-test-2026.12.23.1.img.xz
-b45f8d2d00c9887f22cb7ece44a613ee1a1362b9fa7c595095d4747bdf1392df  pomera-dm250-forky-test-2026.12.23.1.img
+977468d1a70f9be90b8e957a4bfe04ad74607a9ee5bc088a5e844b292e56d2e4  pomera-dm250-forky-test-2026.12.24.img.xz
+0e50277e03eece51dce11484262632db159403d286c4612037ae0a99c8d65efb  pomera-dm250-forky-test-2026.12.24.img
 ```
 
 ## SD カードへの書き込み方法
@@ -57,7 +57,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.23.1.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.24.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -66,7 +66,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.24.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -76,7 +76,7 @@ xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/sdX bs=4M c
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.23.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.24.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -215,7 +215,7 @@ pomera 原稿.txt     # 文書を指定して開く
 - テキストコンソール（X を起動していない状態）で、本体の画面から実行します。FDTP からは Alt+e で開けます。
 - メニューの「編集終了」では Debian に戻りません。Debian に戻る時は Alt+Esc を押してください。
 - 純正のファイルは、このイメージには含まれていません。初回起動の時に、お使いの本体の内蔵メモリから読み取ります。
-- 自動で設定できなかった場合は、`sudo pomera-stock-setup` を実行してください。本体の純正エディタが確認済みのバージョンと違う場合は使えません。
+- 自動で設定できなかった場合は、`sudo pomera-stock-setup` を実行してください。純正ソフトウェアが Ver.1.1.0.0〜1.4.0.0 の本体と、一度もアップデートしていない本体に対応しています。
 - 詳しい使い方は [pomera-stock の README](https://github.com/yasoteien/pomera-stock) を参照してください。
 - **Debian 14 テスト版では、pomera-stock の動作をまだ実機で確認していません**（Debian 13 版では確認済みです）。
 

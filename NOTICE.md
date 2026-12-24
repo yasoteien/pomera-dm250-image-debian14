@@ -10,7 +10,7 @@
 
 ## 2. 独自のカーネルと U-Boot
 
-- Linux カーネル 7.3.10（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel 2026.12.22）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
+- Linux カーネル 7.3.11（Linux 7.3 ＋ DM250 用のパッチ。Debian 13 版と同じ pomera-kernel 2026.12.23）、デバイスツリー（RSCE）、U-Boot、`pomera-kernel-tools` のソースは https://github.com/yasoteien/pomera-kernel にあります。以後の更新は、apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ ）から入ります。
 - ライセンス: カーネルとパッチは GPL-2.0、U-Boot は GPL-2.0+、スクリプトは GPL-2.0-or-later。詳しくは pomera-kernel の README と LICENSE を参照してください。デバイスツリーの出典も同じ README にあります。
 
 ## 3. FDTP（Debian 14 用にビルドし直した物）
@@ -96,7 +96,7 @@ contained in the Software.
 
 ## 6b. 純正エディタを開くパッケージ（pomera-stock）
 
-- pomera-stock 1.0.1（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
+- pomera-stock 1.0.2（https://github.com/yasoteien/pomera-stock ）は、公開 Release と同じ .deb をそのままインストールしています。ライセンスは MIT です。
 - **純正エディタ・ATOK・電子辞書・フォントは、このイメージには含まれていません。** 初回起動の時に、お使いの本体の内蔵メモリから `/var/lib/pomera-stock` に読み取ります。それらの権利は各権利者にあります。第三者に渡さないでください。
 
 ## 7. Mozc のキー割り当て
@@ -112,11 +112,11 @@ contained in the Software.
 ## Summary (English)
 
 - Debian packages: unmodified Debian 14 (forky, armhf; the testing distribution) packages from the official archive (`main`, `non-free-firmware`), except our own packages below. List them with `dpkg-query -W`; licenses are in `/usr/share/doc/<package>/copyright`; sources via `apt-get source` or https://snapshot.debian.org/.
-- Kernel 7.3.10 (pomera-kernel 2026.12.22), device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
+- Kernel 7.3.11 (pomera-kernel 2026.12.23), device tree, U-Boot, pomera-kernel-tools: sources at https://github.com/yasoteien/pomera-kernel (GPL-2.0 / GPL-2.0+ / GPL-2.0-or-later); later updates come from its apt repository.
 - The X68000 emulator px68k-pomera is GPL-2.0 (source: https://github.com/yasoteien/px68k-pomera ); fmgen has its own terms. The included IPL-ROM, CGROM and Human68k 3.02 were released free of charge by Sharp and others and may be used only on Sharp X series machines and their emulators, not for commercial purposes (`/usr/lib/px68k-pomera/system/許諾条件.txt`).
 - Extras (pomera-extras: rmp-jukebox and the tenmaho prototype games) are yasoteien's own binaries and assets, without source, distributed only as part of this SD image (no redistribution outside the image). Rust crate licenses are in `/usr/share/doc/pomera-extras/rust-crates/`. The on-screen glyph images (`glyphs-*`) are made from Noto Sans CJK JP Bold (SIL OFL 1.1; text in `/usr/share/doc/fonts-noto-cjk/copyright`).
 - The Mozc keymap template in `/etc/skel` is based on Mozc 2.29 `ms-ime.tsv` (Google, BSD 3-Clause) with Ctrl+Space added.
-- pomera-stock 1.0.1 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
+- pomera-stock 1.0.2 (MIT, https://github.com/yasoteien/pomera-stock ): the same .deb as the public release. The stock editor, ATOK, dictionaries and fonts are not in this image; they are read from your own unit at the first boot.
 - FDTP 1.22 rebuilt for Debian 14 (`1.22-1+forky1`, AGPL-3.0-or-later): the source is tag `v1.22` of https://github.com/yasoteien/fdtp, unchanged (support for MuPDF 1.28 has been in FDTP itself since 1.19); only the libraries it was built against differ from the Debian 13 build. The change used for 1.18 in 2026.12.16 is kept as [`fdtp/mupdf-rearrange-pages.patch`](fdtp/mupdf-rearrange-pages.patch). The package includes `fdtp-dict`, a separate binary whose source is not published. Updates come from the `forky` suite of https://yasoteien.github.io/fdtp-apt/.
 - Mozc 3.35.6354-0pomera1 (mozc-server, ibus-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer; BSD-3-Clause): upstream tag `3.35.6354` of https://github.com/google/mozc, unmodified, cross-built for armhf with Bazel (needs a CPU with VFPv4 and NEON). uim-mozc 1:2.0.0-3pomera1: Debian's uim 1:2.0.0-3 with armhf added in four places of `debian/control` and `debian/rules`. mozc-data is Debian's. Licenses and dictionary data sources are in `/usr/share/doc/<package>/copyright`. Updates come from the `forky` suite of https://yasoteien.github.io/pomera-kernel-apt/.
 - Wi-Fi NVRAM and Bluetooth HCD: from Armbian firmware (commit 2a9e1c19460401443267926181191d57e3ff175d); see `/usr/share/doc/pomera-image-firmware/NOTICE` in the image.
