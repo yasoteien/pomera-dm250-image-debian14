@@ -16,6 +16,8 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 
 Version: 2026.12.25 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.25 )
 
+At the time of release, booting this version from an SD card has not been checked on a DM250 yet (the result will be added to [CHANGELOG.md](CHANGELOG.md)). If you have a problem, use [the previous version (2026.12.24.1)](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1).
+
 ## About this test release
 
 - Debian 14 is still under development (testing). Security updates for testing do not arrive as quickly as for a Debian stable release.

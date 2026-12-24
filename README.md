@@ -14,6 +14,8 @@
 
 バージョン: 2026.12.25（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.25 ）
 
+このバージョンは、公開の時点では、SD カードに書き込んで起動する確認をまだ実機で行っていません（結果は [CHANGELOG.md](CHANGELOG.md) に追記します）。問題があった場合は、[前のバージョン（2026.12.24.1）](https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.24.1) を使ってください。
+
 ## テスト版について
 
 - Debian 14 はまだ開発中（testing）です。Debian の testing には、セキュリティ更新がすぐには届きません（Debian の安定版と同じ速さでは届きません）。
