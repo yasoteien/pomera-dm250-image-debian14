@@ -12,7 +12,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.25.2（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.25.2 ）
+バージョン: 2026.12.26（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.26 ）
 
 この Debian 14 テスト版は、SD カードに書き込んで起動する確認をまだ実機で行っていません（Debian 13 版は、確認用のイメージを使って実機で確認しています）。問題があった場合は、[Debian 13 版](https://github.com/yasoteien/pomera-dm250-image/releases/latest)を使ってください。
 
@@ -34,21 +34,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.25.2.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.26.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.25.2.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.26.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-0ea249ed2795548e3547c86933d9fb4959a3e7f533d062e6d0c816ace8c353a2  pomera-dm250-forky-test-2026.12.25.2.img.xz
-0889c2bdca79fe6c51b57649ed0c943aab7c51d26e2bcea98bdc987efaef9d6b  pomera-dm250-forky-test-2026.12.25.2.img
+ecaf74039bbe14a786e130466423804cca0cd017585600588aaa040c54bb1f75  pomera-dm250-forky-test-2026.12.26.img.xz
+db71d78407a6ce6fc28fac82aecff8d780edbc5e3edb9ac1f37346a55c4e1768  pomera-dm250-forky-test-2026.12.26.img
 ```
 
 ## SD カードへの書き込み方法
@@ -59,7 +59,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.25.2.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.26.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -68,7 +68,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.25.2.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -78,7 +78,7 @@ xz -dc pomera-dm250-forky-test-2026.12.25.2.img.xz | sudo dd of=/dev/sdX bs=4M c
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.25.2.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -203,6 +203,7 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 - ターミナル・CLI ツール: fbterm、tmux、screen、htop、fdclone
 - XFCE: xfce4-terminal、Thunar、pavucontrol（音量）、blueman（Bluetooth）
 - オーディオ: fluidsynth、alsa-utils
+- ネットワーク MIDI: pomera-rtpmidi（RTP-MIDI の受信。既定はオフ）
 - エミュレータ: px68k-pomera（X68000）
 
 ## 純正エディタと ATOK（pomera-stock）
@@ -236,13 +237,32 @@ x68-get ch68        # 超連射 68K をダウンロードして起動できる�
 - 収録している IPL-ROM・CGROM・Human68k 3.02 は、シャープ株式会社ほか権利者各社が無償公開したソフトウェアです。利用条件は `/usr/lib/px68k-pomera/system/許諾条件.txt` のとおりです。
 - 詳しい使い方は `/usr/share/doc/px68k-pomera/` の `README.md` と `MANUAL.md` を参照してください。
 
+## ネットワーク MIDI（RTP-MIDI）
+
+ポメラを RTP-MIDI の受信機にするツール [pomera-rtpmidi](https://github.com/yasoteien/pomera-rtpmidi) を収録しています。iPhone・iPad・Mac で再生した曲の演奏データを Wi-Fi で受け取り、ポメラに USB でつないだ MIDI 音源を鳴らします。apt リポジトリから更新できます。
+
+**既定はオフで、オンにするまでポートは開きません。**
+
+```
+pomera-rtpmidi on       # 受信を始める（今つながっているネットワークだけで動く）
+pomera-rtpmidi off      # 受信を停止し、ポートを閉じる
+pomera-rtpmidi status   # 現在の状態と、MIDI 出力の一覧を表示する
+```
+
+- ポメラ本体のコンソールにログインしていれば、パスワードなしでオン・オフを切り替えられます。`rmp-jukebox` の設定画面（F5）からも切り替えられます。
+- 動作を確認した送信側のアプリは、iPhone・iPad では Retro MIDI Player Mobile（設定の「実験的機能」にある RTP-MIDI をオンにします）、Mac では [RTP-MIDI LAN接続](https://github.com/yasoteien/rtp-midi-lan-connect) です。
+- **RTP-MIDI には、暗号化も認証もありません。** 受信中は、同じネットワーク上のどの機器からでも接続できます。家庭内のネットワークだけで使い、使わない時や外へ持ち出す時はオフにしてください。
+- 使用するポートは、MIDI 出力 1 つにつき UDP ポート 2 つ（5004 番から順に）と、UDP 5353 番（mDNS）です。
+- 詳しい使い方は `/usr/share/doc/pomera-rtpmidi/README.md` を参照してください。
+- **Debian 14 テスト版では、pomera-rtpmidi の動作をまだ実機で確認していません**（Debian 13 版では確認済みです）。
+
 ## おまけ
 
 この SD イメージにのみ収録しています（apt リポジトリには無く、更新版は新しいバージョンのイメージに収録します）。説明は `/usr/share/doc/pomera-extras/README.ja.md` にあります。
 
 | コマンド名 | 内容 | 動作環境 |
 |---|---|---|
-| `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生とネットワーク MIDI には非対応） | コンソール・X（メニューの「マルチメディア」） |
+| `rmp-jukebox` | Retro MIDI Player のポメラ版。USB で接続した外部の MIDI 音源で、MIDI・RCP などの曲を再生する（内蔵音源での再生には非対応）。設定画面（F5）で RTP-MIDI の送信をオンにすると、LAN 内の RTP-MIDI 接続先も使える（既定はオフ） | コンソール・X（メニューの「マルチメディア」） |
 | `tenmaho2` | 転生魔法少女は忙しい 第2章（横スクロールのシューティング）の試作版 | コンソールのみ |
 | `tenmaho3` | 転生魔法少女は忙しい 第3章（麻雀）の試作版 | コンソールのみ |
 | `tenmaho4` | 転生魔法少女は忙しい 第4章（ローグライク）の試作版。操作方法は H キーで開くヘルプで確認できる | コンソールのみ |
