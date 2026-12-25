@@ -12,7 +12,7 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.25.1（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.25.1 ）
+バージョン: 2026.12.25.2（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.25.2 ）
 
 この Debian 14 テスト版は、SD カードに書き込んで起動する確認をまだ実機で行っていません（Debian 13 版は、確認用のイメージを使って実機で確認しています）。問題があった場合は、[Debian 13 版](https://github.com/yasoteien/pomera-dm250-image/releases/latest)を使ってください。
 
@@ -34,21 +34,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.25.1.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.25.2.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.25.1.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.25.2.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-2357ed7014a1333f9ef143b23e8484946a3ffbed56834c30a51c77d6f0eec547  pomera-dm250-forky-test-2026.12.25.1.img.xz
-ade2ef84567d742bd4f4d8301c4cf017bb4ead66ade2cdd75ff3fa2bc58dda9a  pomera-dm250-forky-test-2026.12.25.1.img
+0ea249ed2795548e3547c86933d9fb4959a3e7f533d062e6d0c816ace8c353a2  pomera-dm250-forky-test-2026.12.25.2.img.xz
+0889c2bdca79fe6c51b57649ed0c943aab7c51d26e2bcea98bdc987efaef9d6b  pomera-dm250-forky-test-2026.12.25.2.img
 ```
 
 ## SD カードへの書き込み方法
@@ -59,7 +59,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.25.1.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.25.2.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -68,7 +68,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.25.1.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.25.2.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -78,7 +78,7 @@ xz -dc pomera-dm250-forky-test-2026.12.25.1.img.xz | sudo dd of=/dev/sdX bs=4M c
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.25.1.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.25.2.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
