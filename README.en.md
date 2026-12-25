@@ -1,5 +1,7 @@
 # pomera-dm250-image-debian14 (Debian 14 SD card image for the Pomera DM250, test release)
 
+**📖 Manual (free PDF, about 39 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
+
 A test release of an SD card image that runs Debian 14 (forky) on the King Jim Pomera DM250 (Japanese model). Write it to an SD card, insert the card, and power on.
 
 **For everyday use, use the stable Debian 13 image:** https://github.com/yasoteien/pomera-dm250-image/releases/latest

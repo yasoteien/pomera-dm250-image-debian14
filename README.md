@@ -1,5 +1,7 @@
 # pomera-dm250-image-debian14（ポメラ DM250 用の Debian 14 の SD イメージ・テスト版）
 
+**📖 マニュアル（無料の PDF、約 39MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
+
 キングジムのポメラ DM250（日本版）で Debian 14（forky）を動かすための、SD カードのイメージのテスト版です。SD カードに書き込んで挿し、電源を入れれば起動します。
 
 **普段使いには、安定版の Debian 13 版を使ってください:** https://github.com/yasoteien/pomera-dm250-image/releases/latest
