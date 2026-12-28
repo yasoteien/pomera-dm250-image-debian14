@@ -8,15 +8,15 @@ A test release of an SD card image that runs Debian 14 (forky) on the King Jim P
 
 The Japanese README ([README.md](README.md)) is the authoritative version.
 
-- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.11 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, FDTP 1.22 (a writing tool, rebuilt for Debian 14, with the recommended settings applied), and pomera-stock (runs the DM250's own editor and ATOK from the Debian console; no stock files are included).
+- Contents: Debian 14 (forky, armhf; the testing distribution under development), a self-built Linux kernel 7.3.11 (Linux 7.3, a longterm (LTS) series, plus DM250 patches; the same pomera-kernel as the Debian 13 image) and U-Boot, Japanese display and input (ja_JP.UTF-8, Japanese fonts, Mozc 3.35, the DM250 JIS keyboard layout; Hankaku/Zenkaku and Ctrl+Space toggle input in both XFCE and fbterm), XFCE, FDTP 1.23 (a writing tool, rebuilt for Debian 14, with the recommended settings applied), and pomera-stock (runs the DM250's own editor and ATOK from the Debian console; no stock files are included).
 - Debian 14 has no Mozc for armhf, so Mozc 3.35 (mozc-server, ibus-mozc, uim-mozc, the settings tool and the candidate window) is built by us and included.
 - ssh key exchange is limited to post-quantum (PQC) methods by default (see "Post-quantum cryptography defaults").
-- Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module) and `tenmaho2`/`tenmaho3`/`tenmaho4`/`tenmaho5`/`tenmaho6` (prototype games). They are only in the SD image (see "Extras").
+- Extras: `rmp-jukebox` (a player for MIDI/RCP songs on an external USB MIDI sound module, with video in RMP songs) and `tenmaho2`/`tenmaho3`/`tenmaho4`/`tenmaho5`/`tenmaho6` (prototype games). They are only in the SD image (see "Extras").
 - **For the Japanese DM250 only.** Do not use it on the DM250US or the DM200.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read "About this test release" and the disclaimer below first.
 
-Version: 2026.12.26 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.26 )
+Version: 2026.12.29 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.29 )
 
 This Debian 14 test image has not been booted on a DM250 yet (the Debian 13 image has been checked with a test image). If you have a problem, use the [Debian 13 image](https://github.com/yasoteien/pomera-dm250-image/releases/latest).
 
@@ -38,21 +38,21 @@ This Debian 14 test image has not been booted on a DM250 yet (the Debian 13 imag
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-forky-test-2026.12.26.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-forky-test-2026.12.29.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.26.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.29.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-ecaf74039bbe14a786e130466423804cca0cd017585600588aaa040c54bb1f75  pomera-dm250-forky-test-2026.12.26.img.xz
-db71d78407a6ce6fc28fac82aecff8d780edbc5e3edb9ac1f37346a55c4e1768  pomera-dm250-forky-test-2026.12.26.img
+87cbc3c550d5c7120959eb6b07788999bbc198e25fb8952700811a2b1dbc5cd9  pomera-dm250-forky-test-2026.12.29.img.xz
+883665ca1aa1771c058049e8de24f59fd8def01d7446a59302d3ded5b272af42  pomera-dm250-forky-test-2026.12.29.img
 ```
 
 ## Writing the SD card
@@ -63,7 +63,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.26.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.29.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -72,7 +72,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -82,7 +82,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.26.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -201,6 +201,7 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 
 ### Main software included
 
+- Video: FDTP (select an MP4 or MOV file in its list and press v; H.264 and H.265, pictures only, console only)
 - Writing: FDTP, pomera-stock (the stock editor), vim, emacs, nkf
 - Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
 - Archives: zip, unzip, unar, lhasa, bzip2
@@ -222,6 +223,20 @@ The Sharp X68000 emulator [px68k-pomera](https://github.com/yasoteien/px68k-pome
 - No X68000 software other than Human68k is included. `x68-get list` shows what can be downloaded from the original distribution sites; files are saved under `~/x68k`.
 - The included IPL-ROM, CGROM and Human68k 3.02 (not GPL) were released free of charge by Sharp and other rights holders; see `/usr/lib/px68k-pomera/system/許諾条件.txt` for the terms.
 - See `/usr/share/doc/px68k-pomera/README.md` and `MANUAL.md`.
+
+## Television (One-Seg)
+
+With a "torne", the digital TV tuner made for the PlayStation 3 in Japan, the DM250 shows One-Seg broadcasts. It works only where Japanese digital terrestrial TV can be received.
+
+- You need the torne itself (checked with the CECH-ZD1 J), a TV aerial cable, a USB hub with its own power supply (the USB-C port of the DM250 does not supply power) and, for sound, a USB audio interface. The PlayStation 3 and a B-CAS card are not needed.
+- Connect them, then press **Alt+t** in the FDTP file list or run `pomera-torne` on the console. The first start looks for the stations by itself (about three minutes).
+- Up, Down or Enter shows the list of stations; choose with Up and Down, and Enter. Left and Right go to the previous and next station, Shift+Up and Shift+Down change the volume, the number keys choose a station as on a TV remote control (`0` is 10, `-` is 11, `^` is 12), Tab shows the programme guide, menu/help or `h` opens the menu (programme information, sound, volume, settings, quit), and Esc closes what is shown; press it twice to quit.
+- The guide is collected only when you open it. It holds up to 8 days and takes about 30 seconds a station (about 5 minutes for ten); the station you are watching is collected while you watch. There is one tuner, so you cannot watch while it collects the programmes of other stations.
+- A bilingual broadcast starts with the main language only; the menu has the other one.
+- The FDTP manual has an example that starts the X68000 emulator with Alt+t. This image uses Alt+t for the television, so use another key in `~/.fdtprc` for that example.
+- The picture is One-Seg (320x180). Full-Seg and recording are not supported, and it does not run under X (XFCE).
+- Reception goes on by itself a few seconds after the DM250 wakes from sleep. It is meant to do so too when the torne is unplugged and plugged in again, but that has not been checked on the machine.
+- For the TV reception contract in Japan, see the information from NHK.
 
 ## Network MIDI (RTP-MIDI)
 
@@ -245,6 +260,7 @@ Only in this SD image (not in the apt repository; they are updated with new imag
 
 - `rmp-jukebox`: Retro MIDI Player for the Pomera. Plays MIDI/RCP songs on an external USB MIDI module (no built-in synthesizer; RTP-MIDI destinations on the LAN can be used after turning it on in the settings, F5; off by default). Console or X (XFCE menu: Multimedia).
 - `tenmaho2`, `tenmaho3`, `tenmaho4`, `tenmaho5`, `tenmaho6`: prototype games (a side-scrolling shooter, mahjong, a roguelike, a 2D fighting game and an RPG; press H in `tenmaho4`, `tenmaho5` and `tenmaho6` for help). `tenmaho5` and `tenmaho6` are designed for a gamepad (Logitech F310, sold as Logicool F310 in Japan, in D mode); a keyboard also works. Console only; they draw directly to the screen and stop with "表示に失敗" under X.
+- A sample song for `rmp-jukebox` with H.265 video and vocals is included. The backing plays on a GS sound module (such as the SC-88Pro), and the vocals come out of USB audio. It is in the `songs` folder of the home directory, or run `rmp-jukebox -p --wrd /opt/rmp-jukebox/songs/RMP_PageMekureba/rmp_song.mid`
 - Chapter 6 is also in the iPhone/iPad version on the App Store (version 6.0.0 or later).
 - Sound is played through USB audio (checked with a Steinberg UR22C). The DM250 has a single USB port, so **a USB mouse connected through the same USB hub can cause noise in the sound**. Unplug the USB mouse while playing, or use a Bluetooth mouse.
 - Remove them with `sudo apt purge pomera-extras`.
@@ -291,6 +307,7 @@ sudo apt update && sudo apt full-upgrade
 ```
 
 - Debian 14 is under development, so there are many updates, and a large upgrade takes a while.
+- **apt updates the Debian packages, the kernel, FDTP, `pomera-stock`, `px68k-pomera` and `pomera-rtpmidi`. The extras (`rmp-jukebox` and `tenmaho2` to `tenmaho6`) are not updated:** they come with a new image.
 - FDTP is updated by this as well, from its own apt repository (https://yasoteien.github.io/fdtp-apt/). The Debian 14 build of FDTP comes from the `forky` suite of that repository.
 - The kernel and U-Boot are updated by this from the signed apt repository of yasoteien/pomera-kernel (https://yasoteien.github.io/pomera-kernel-apt/). A new kernel is tried once on the next boot and kept if it boots normally (see https://github.com/yasoteien/pomera-kernel). The kernel is the same package as on the Debian 13 image.
 - Our Mozc build (mozc-server, ibus-mozc, uim-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer) is updated from the `forky` suite of the same pomera-kernel apt repository. It is not in the `stable` suite used by the Debian 13 image.
