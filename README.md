@@ -1,6 +1,6 @@
 # pomera-dm250-image-debian14（ポメラ DM250 用の Debian 14 の SD イメージ・テスト版）
 
-**📖 マニュアル（無料の PDF、約 39MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
+**📖 マニュアル（無料の PDF、約 55MB）: [ポメラ DM250 を Debian で 100 倍活用する本](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**。SD カードの作り方から、執筆、MIDI、ゲーム、カーネルの仕組みまでを、必要な所だけ引けるようにまとめています。
 
 キングジムのポメラ DM250（日本版）で Debian 14（forky）を動かすための、SD カードのイメージのテスト版です。SD カードに書き込んで挿し、電源を入れれば起動します。
 
@@ -15,9 +15,9 @@
 - 本体の内蔵メモリ（eMMC）には、既定では書き込みません（読み書き可能にした時だけ、文書の領域に書き込みます。下の「内蔵メモリの文書を読み書き可能にする」）。SD カードを抜けば、本体の純正のソフトで起動します。
 - テスト版です。下の「テスト版について」と「免責」を読んでから使ってください。
 
-バージョン: 2026.12.29（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.29 ）
+バージョン: 2026.12.31（Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.31 ）
 
-この Debian 14 テスト版は、SD カードに書き込んで起動する確認をまだ実機で行っていません（Debian 13 版は、確認用のイメージを使って実機で確認しています）。問題があった場合は、[Debian 13 版](https://github.com/yasoteien/pomera-dm250-image/releases/latest)を使ってください。
+この Debian 14 テスト版は、ほぼ同じ内容の確認用イメージを SD カードに書き込み、DM250 の実機で動作を確認しています（範囲は下の「Debian 14 テスト版で実機で確認した項目」）。問題があった場合は、[Debian 13 版](https://github.com/yasoteien/pomera-dm250-image/releases/latest)を使ってください。
 
 ## テスト版について
 
@@ -37,21 +37,21 @@
 
 - **8GB 以上の microSD カード**（4GB のカードには書き込めません）。書き込むとカード内のデータはすべて消去されます。
 - SD カードを読み書きできる PC（Windows・Mac・Linux のどれか）。
-- Release の `pomera-dm250-forky-test-2026.12.29.img.xz` と `SHA256SUMS`。
+- Release の `pomera-dm250-forky-test-2026.12.31.img.xz` と `SHA256SUMS`。
 
 ## ダウンロードしたファイルを検証する（SHA-256）
 
 `SHA256SUMS` には、`.img.xz`（ダウンロードするファイル）と、それを展開した `.img` の 2 行があります。ダウンロードした `.img.xz` のハッシュ値が、`SHA256SUMS` の `.img.xz` の行と同じ事を確認してください。
 
-- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.29.img.xz -Algorithm SHA256`
+- Windows（PowerShell）: `Get-FileHash .\pomera-dm250-forky-test-2026.12.31.img.xz -Algorithm SHA256`
 - Mac: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 （`--ignore-missing` は、ダウンロードしていない `.img` の行をスキップするためです。）このバージョンのハッシュ値は次のとおりです。
 
 ```
-87cbc3c550d5c7120959eb6b07788999bbc198e25fb8952700811a2b1dbc5cd9  pomera-dm250-forky-test-2026.12.29.img.xz
-883665ca1aa1771c058049e8de24f59fd8def01d7446a59302d3ded5b272af42  pomera-dm250-forky-test-2026.12.29.img
+68fe57283806c8e5c51814ac6114b784ab2bcf3a13c878194c6769739aa3121f  pomera-dm250-forky-test-2026.12.31.img.xz
+a8376347232d8efe5e3c0ebe551e74186b6f056be3cf87bcd650dd95c0f0cb0e  pomera-dm250-forky-test-2026.12.31.img
 ```
 
 ## SD カードへの書き込み方法
@@ -62,7 +62,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 1. Raspberry Pi Imager をインストールして起動します。
 2. 「デバイス」は選ばなくてかまいません（「No filtering」等のままで問題ありません）。
-3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.29.img.xz` を選びます。
+3. 「OS を選ぶ」の一覧のいちばん下の **「カスタムを使う」（Use custom）** を選び、ダウンロードした `pomera-dm250-forky-test-2026.12.31.img.xz` を選びます。
 4. 「ストレージを選ぶ」で、書き込む SD カードを選びます。**容量と名前を見て、ほかのディスクを選んでいない事を確認してください。**
 5. 「OS のカスタマイズ（設定を編集する）」が表示されたら **「いいえ」** を選びます（このイメージは初回起動でユーザー名とパスワードを設定するため、Imager の設定は使いません）。
 6. 書き込みと検証（ベリファイ）が終わったら、SD カードを取り出します。
@@ -71,7 +71,7 @@ Raspberry Pi Imager（https://www.raspberrypi.com/software/ ）は `.img.xz` を
 
 ```
 lsblk                          # SD カードのデバイス名（例: /dev/sdX）を容量で確認する
-xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### Mac で dd を使う方法
@@ -81,7 +81,7 @@ xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M con
 ```
 diskutil list                  # SD カードのデバイス名（例: /dev/diskN）を容量で確認する
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -96,7 +96,7 @@ SD カードを DM250 に挿し、電源を入れます。
    - ユーザー名とパスワード（**初期パスワードは設定されていません**。ここで設定したパスワードだけが有効です。下の「パスワードと root」）
    - Wi-Fi に接続するか（接続する時は nmtui の画面が出ます。下の「既知の問題・注意事項」）
 3. 内蔵メモリ・純正辞書・純正エディタの設定が自動で行われます（6 分ほど）。完了するまで電源を切らないでください。
-4. 終わるとログイン画面になります。ログインした後、`pomera` で純正エディタ、`fdtp` で FDTP、`startx` で XFCE、`fbterm` で日本語対応ターミナルが起動します（`fbterm` の中からは `startx` できません。`exit` で終了してから実行してください）。
+4. 終わるとログイン画面になります。ログインした後、`pomera` で純正エディタ、`fdtp` で FDTP、`startx` で XFCE、`pometerm` で日本語対応ターミナルが起動します（`pometerm` や `fbterm` の中からは `startx` を実行できません。`exit` で終了してから実行してください）。
 
 初回ログインの直後に、USB オーディオ機器のログ（`usb_set_interface failed (-110)`）が画面に出る事があります。音は普通に出ます。
 
@@ -108,7 +108,7 @@ SD カードを DM250 に挿し、電源を入れます。
 
 - 取り込んだ後の SD カードには、ATOK の固有名詞のコピー（Mozc の辞書）と、純正エディタ・ATOK・電子辞書・フォントのコピー（`/var/lib/pomera-stock`、約 175MB）ができます。**その SD カードやコピーを第三者に配布・譲渡しないでください。**
 - 既定では、本体の内蔵メモリには書き込みません。
-- **Debian 14 テスト版では、この内蔵メモリのマウントと、純正辞書・ATOK の固有名詞の取り込み、純正エディタの設定を、まだ実機で確認していません**（仕組みは Debian 13 版と同じです）。
+- Debian 14 テスト版でも、内蔵メモリの読み取り専用のマウント、純正辞書の取り込み、純正エディタの設定が自動で完了することを、実機で確認しています。読み書き可能にした時の動作は、Debian 14 では確認していません。
 
 自動で設定できなかった時は、ログインの時にその旨を案内します。内蔵メモリと純正辞書は `sudo fdtp-pomera-setup` で設定できます。質問にはそのまま Enter を押して既定値を選んでください（このイメージの推奨設定になっています）。純正エディタと ATOK は `sudo pomera-stock-setup` で設定できます。
 
@@ -191,7 +191,7 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 
 ### コンソールの表示言語
 
-ログインした直後のコンソールでは日本語を表示できないため、表示言語を英語にしています。日本語は `fbterm` 上か、`startx` で起動した XFCE 上で表示されます。日本語の入力（Mozc）は、どちらでも半角/全角キーか Ctrl+Space で切り替えます。
+ログインした直後のコンソールでは日本語を表示できないため、表示言語を英語にしています。日本語は `pometerm` や `fbterm`、または `startx` で起動した XFCE 上で表示されます。日本語入力（Mozc）は、いずれも半角/全角キーか Ctrl+Space で切り替えます。
 
 ### パスワードと root
 
@@ -204,7 +204,7 @@ sudo mount -o uid=$(id -u),gid=$(id -g) /mnt/sd
 - 文章を書く: FDTP、pomera-stock（純正エディタ）、vim、emacs、nkf
 - ネットワーク: NetSurf（ブラウザ）、curl、wget、git、rsync、ssh、cifs-utils（Windows の共有フォルダ）
 - ファイルの圧縮と展開: zip、unzip、unar、lhasa、bzip2
-- ターミナル・CLI ツール: fbterm、tmux、screen、htop、fdclone
+- ターミナル・CLI ツール: pometerm（ポメラ専用。タブ、日本語入力、壁紙に対応。詳細は `man pometerm`）、fbterm、tmux、screen、htop、fdclone
 - XFCE: xfce4-terminal、Thunar、pavucontrol（音量）、blueman（Bluetooth）。ウィンドウの影と半透明の効果は、初期設定でオフです（設定マネージャーの「ウィンドウマネージャー（詳細）」→「コンポジット処理」で変更できます）
 - オーディオ: fluidsynth、alsa-utils
 - ネットワーク MIDI: pomera-rtpmidi（RTP-MIDI の受信。既定はオフ）
@@ -224,7 +224,7 @@ pomera 原稿.txt     # 文書を指定して開く
 - 純正のファイルは、このイメージには含まれていません。初回起動の時に、お使いの本体の内蔵メモリから読み取ります。
 - 自動で設定できなかった場合は、`sudo pomera-stock-setup` を実行してください。純正ファームウェアが Ver.1.1.0.0〜1.4.0.0 の本体と、一度もアップデートしていない本体に対応しています。
 - 詳しい使い方は [pomera-stock の README](https://github.com/yasoteien/pomera-stock) を参照してください。
-- **Debian 14 テスト版では、pomera-stock の動作をまだ実機で確認していません**（Debian 13 版では確認済みです）。
+- Debian 14 テスト版では、純正エディタの起動と終了を実機で確認しています。文書の編集と保存は、Debian 13 版で確認しています。
 
 ## X68000 エミュレータ（px68k-pomera）
 
@@ -350,9 +350,11 @@ root での ssh のログインはできません（`PermitRootLogin no`）。
 | 通信 | このイメージの既定 |
 |---|---|
 | ssh（サーバーの sshd とクライアントの ssh） | 鍵交換を耐量子の方式だけに限定します（mlkem768x25519-sha256、sntrup761x25519-sha512、sntrup761x25519-sha512@openssh.com）。設定ファイルは `/etc/ssh/sshd_config.d/20-pomera-pqc.conf` と `/etc/ssh/ssh_config.d/20-pomera-pqc.conf` です |
+| ssh のホスト鍵の署名 | ML-DSA と Ed25519 を組み合わせた方式（`ssh-mldsa44-ed25519`）を優先します。対応していない接続先には、従来の方式で接続します。従来の鍵だけが記録されている接続先には、まず記録済みの鍵で接続し、次の接続から新しい方式に切り替わります |
 | TLS（OpenSSL を使うソフトウェア） | Debian の既定のままです。耐量子のハイブリッド方式（X25519MLKEM768）を優先し、接続先が対応していなければ従来の方式で接続します |
 | TLS（GnuTLS を使うソフトウェア。apt の HTTPS、wget など） | 耐量子の鍵交換に対応していません（Debian の GnuTLS が対応していないため） |
 
+- `ssh-keygen -t mldsa44-ed25519` で、耐量子暗号の署名に対応した ssh のログイン用の鍵も作成できます。接続先が対応している必要があります（OpenSSH 10.6 以降）。Ed25519 などの鍵もある場合は、そちらが先に使われることがあります。
 - 耐量子の鍵交換に対応していない ssh のクライアント・サーバー（OpenSSH 8.5 より前など）とは接続できません。
 - 制限を解除するには、2 つの設定ファイルを削除します。ssh を有効にしている場合は、続けて ssh のサーバーを再起動します。
 
@@ -373,7 +375,7 @@ sudo apt update && sudo apt full-upgrade
 ```
 
 - Debian 14 は開発中なので、更新の量が多く、まとめて更新すると時間がかかります。
-- **apt で更新されるのは、Debian のパッケージ、カーネル、U-Boot、FDTP、`pomera-stock`、`px68k-pomera`、`pomera-rtpmidi` です。おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は更新されません。** おまけの最新版を使うには、新しいバージョンのイメージを書き込みます。
+- **apt で更新されるのは、Debian のパッケージ、カーネル、U-Boot、FDTP、`pomera-stock`、`px68k-pomera`、`pomera-rtpmidi`、`pometerm` です。おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は更新されません。** おまけの最新版を使うには、新しいバージョンのイメージを書き込んでください。
 - FDTP は専用の apt リポジトリ（https://yasoteien.github.io/fdtp-apt/ ）から、上のコマンドで更新されます。Debian 14 用の FDTP は、そのリポジトリの suite `forky` から届きます。
 - カーネルと U-Boot は、yasoteien/pomera-kernel の apt リポジトリ（https://yasoteien.github.io/pomera-kernel-apt/ 、署名つき）から、上のコマンドで更新されます。次の起動で新しいカーネルを 1 回だけ試し、正常なら確定します（詳しくは https://github.com/yasoteien/pomera-kernel ）。カーネルは Debian 13 版と同じパッケージです。
 - 独自にビルドした Mozc（mozc-server・ibus-mozc・uim-mozc・emacs-mozc-bin・mozc-utils-gui・mozc-renderer）は、同じ pomera-kernel の apt リポジトリの suite `forky` から更新されます。Debian 13 版の利用者が使う suite `stable` には置いていません。
@@ -383,17 +385,27 @@ sudo apt update && sudo apt full-upgrade
 
 ### Debian 14 テスト版で実機で確認した項目
 
-2026 年 12 月 16 日に、ポメラ DM250 の実機（カーネル 7.3.9）で確認しました。
+2026 年 12 月 31 日に、確認用イメージ（変更履歴の「修正」にある項目以外は、このバージョンと同じ内容）を使って、ポメラ DM250 の実機で確認しました。
 
-- 起動、Wi-Fi、DHCP（アドレス・ゲートウェイ・DNS の取得）、初回起動の設定（Wi-Fi の接続を含む）
-- 耐量子暗号の既定の設定: ssh（クライアント・サーバーとも）は耐量子の鍵交換だけで接続でき、OpenSSL の TLS も、対応している接続先と X25519MLKEM768 で接続できました
+- 起動、初回起動時の自動設定、Wi-Fi の接続、再起動
+- 内蔵メモリの読み取り専用のマウント、純正辞書の取り込み、純正エディタの起動と終了
+- 耐量子暗号の設定: ssh の鍵交換、ホスト鍵、ログイン用の鍵。従来の鍵が記録されている接続先への接続と、GitHub への接続。OpenSSL の TLS（X25519MLKEM768）
+- `pometerm`: 起動と終了、タブ、日本語入力、emacs でのキー入力、ほかのソフトの起動（自動テスト 13 項目）
+- FDTP の動画再生、`rmp-jukebox` のサンプル曲（動画つき）、px68k-pomera（Human68k の起動まで）
+- `tenmaho2`〜`tenmaho6` の起動と終了
+- XFCE の起動と終了
+- Wi-Fi 通信中の Bluetooth の音声再生（約 30 秒で、音の途切れは 3 回、合計約 0.08 秒。Debian 13 と同程度）
+- 充電中に更新の自動確認が繰り返される問題の修正（同じ設定を実機に適用して確認）
+
+2026 年 12 月 16 日には、次の項目も確認しています。
+
 - 日本語入力（Mozc 3.35）: fbterm（uim-mozc）と XFCE（ibus-mozc）の両方。Mozc の設定画面が開く事
 - FDTP 1.18（Debian 14 版）の起動
 - `rmp-jukebox`（USB オーディオと外部の MIDI 音源で、音が出る事まで）、`tenmaho2`・`tenmaho3`、px68k-pomera（Human68k の起動まで）
 - 画像の読み込み（glycin。下の「残っている問題」）
 - XFCE の壁紙・タスクバー・日本語入力
 
-まだ確認していない項目: pomera-stock（純正エディタ）、`tenmaho4`・`tenmaho5`・`tenmaho6`（Debian 13 では実機で確認済み）、内蔵メモリのマウントと、純正辞書・ATOK の固有名詞の取り込み、Mozc の候補ウィンドウ（mozc-renderer）の表示、ハイバネート。
+まだ確認していない項目: このバージョンの公開用イメージそのものでの起動、`pomera-torne`（ワンセグ）、`pomera-rtpmidi`、USB オーディオ機器での音声出力、内蔵メモリの読み書き、純正辞書・ATOK の固有名詞の変換結果、Mozc の候補ウィンドウ（mozc-renderer）の表示、ハイバネート。
 
 ### Debian 14 で起き、イメージ側で対処した問題
 
@@ -402,6 +414,7 @@ sudo apt update && sudo apt full-upgrade
 - XFCE の壁紙が表示されない: Debian 14 の xfdesktop が既定の壁紙の場所を変えたため、その場所に壁紙を置きました。
 - XFCE で日本語入力が起動しない: Debian 14 の im-config が、X11 のセッションと判定できない時に ibus を起動しなくなったため、`startx` の時に X11 のセッションと分かるように設定しました。
 - XFCE のタスクバーが消える: Debian 14（Mesa 26）の環境で、X11 上の GLX が GPU デバイスを開けず、ウィンドウマネージャーの xfwm4 が終了していました。新しく作るユーザーの設定で、xfwm4 の描画同期（VBlank）の方式を XPresent に変更して回避しました。
+- 充電中に、更新の自動確認（`apt-daily`）が約 5 秒おきに繰り返される: Debian 14 の apt は、充電器の接続の通知を受けると更新を確認します。DM250 の充電ドライバーはこの通知を定期的に出すため、確認が繰り返されていました。`/etc/udev/rules.d/61-apt.rules` で、この機能だけを無効にしました（2026.12.31 から）。1 日 2 回の自動確認は動作します。
 
 ### 残っている問題
 

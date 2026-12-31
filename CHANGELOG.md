@@ -4,6 +4,62 @@
 
 **Debian 14（testing）のテスト版です。無保証で、使うのは自己責任です。** 普段使いには、安定版の Debian 13 版（https://github.com/yasoteien/pomera-dm250-image/releases/latest ）を使ってください。キングジム、Debian プロジェクト、および ichinomoto 氏の DM250 用 Debian 13 イメージとは関係のない、非公式のイメージです（README の「免責」）。
 
+## [2026.12.31] - 2026-12-31
+
+**ポメラ専用の日本語対応ターミナル `pometerm` を収録し、開発中の Debian 14 のパッケージを 2026 年 12 月 31 日時点のものに更新しました。** ssh では、鍵交換に加えて、接続先の確認に使うホスト鍵にも耐量子暗号（PQC）を優先して使うようにしました。
+
+### すでに使っている方へ
+
+- **イメージを書き込み直さなくても、apt で更新できます。** 文書や設定はそのまま残ります。`pometerm` は、これまでのイメージには入っていないので、次のコマンドでインストールしてください。
+
+  ```sh
+  sudo apt update && sudo apt full-upgrade
+  sudo apt install pometerm
+  sudo reboot
+  ```
+
+- ssh のホスト鍵の新しい設定は、このイメージにのみ含まれます。apt での更新では適用されません。
+- **これまでの Debian 14 テスト版を使っている方は、次のコマンドも実行してください。** 充電中に更新の自動確認が約 5 秒おきに繰り返される問題（下の「修正」）が解消します。
+
+  ```sh
+  sudo touch /etc/udev/rules.d/61-apt.rules
+  sudo udevadm control --reload
+  ```
+
+### 追加
+
+- `pometerm` 1.0.2: ポメラ専用の日本語対応ターミナルを収録しました。コンソールで `pometerm` を実行すると起動します。タブで複数の画面を切り替えられ、日本語入力（Mozc）、壁紙、5 段階の文字サイズに対応しています。使い方は `man pometerm` で確認できます。これまでの `fbterm` も引き続き使えます。
+- ssh: ホスト鍵の署名に、耐量子暗号の ML-DSA と従来の Ed25519 を組み合わせた方式（`ssh-mldsa44-ed25519`）を優先して使う設定を追加しました。対応していない接続先には、従来の方式で接続します。従来の鍵が記録されている接続先には、まず記録済みの鍵で接続し、接続先が対応していれば次の接続から新しい方式に切り替わります。`ssh-keygen -t mldsa44-ed25519` で、同じ方式のログイン用の鍵も作成できます。
+
+### 変更
+
+- `pomera-kernel` 2026.12.30: Wi-Fi の通信中に Bluetooth の音が途切れる問題を軽減しました。カーネル本体は 2026.12.29 と同じです。
+- Debian 14（testing）のパッケージを更新しました。glibc 2.44、OpenSSH 10.6p2、Mesa、PipeWire、Vim などが新しくなっています。
+- ログイン後のコンソールの案内に記載するターミナルを、`fbterm` から `pometerm` に変更しました。
+
+### 修正
+
+- 充電器をつないでいる間、更新の自動確認（`apt-daily`）が約 5 秒おきに繰り返され、CPU を使い、通信も発生し続ける問題を修正しました。Debian 14 の apt は、充電器の接続の通知を受けると更新を確認します。DM250 の充電ドライバーがこの通知を定期的に出すため、確認が繰り返されていました。1 日 2 回の自動確認は、これまでどおり動作します。
+
+FDTP、`pomera-stock`、`px68k-pomera`、`pomera-torne`、`pomera-rtpmidi`、おまけ（`rmp-jukebox`・`tenmaho2`〜`tenmaho6`）は、2026.12.29 と同じバージョンです。
+
+### 実機で確認したこと
+
+- 上の「修正」以外はこのバージョンと同じ内容の確認用イメージを使って、起動、耐量子暗号の設定、`pometerm`、FDTP の動画再生、純正エディタ、XFCE、ゲーム、Bluetooth の音を確認しました。「修正」の内容は、同じ設定を実機に適用して確認しました。詳しい範囲は README にあります。
+
+### 確認していないこと
+
+- 公開用イメージそのものを SD カードに書き込んでの起動、`pomera-torne`、`pomera-rtpmidi`、ハイバネートは、Debian 14 では確認していません。
+
+### English
+
+- Added `pometerm` 1.0.2, a terminal made for the Pomera, with tabs, Japanese input (Mozc), wallpapers and five text sizes. Run `pometerm` on the console; see `man pometerm`. `fbterm` is still included. On an existing card, install it with `sudo apt install pometerm`.
+- ssh: host keys now prefer the hybrid post-quantum signature `ssh-mldsa44-ed25519` (ML-DSA-44 with Ed25519). Hosts without it still connect with the classical methods. For hosts already recorded with another key type, the recorded key is used first, and the new type is used from the next connection. This setting is only in the image.
+- `pomera-kernel` 2026.12.30: fewer Bluetooth audio dropouts while Wi-Fi is in use.
+- Debian 14 (testing) packages updated as of December 31, 2026.
+- Fixed: while the charger was connected, the automatic update check (`apt-daily`) ran again about every 5 seconds. On an existing Debian 14 card, run `sudo touch /etc/udev/rules.d/61-apt.rules` and `sudo udevadm control --reload`.
+- Checked on a DM250 with a test image that is the same except for the `apt-daily` fix (the fix was tested separately on the device): boot, the post-quantum ssh settings, `pometerm`, FDTP video, the stock editor, XFCE, the games and Bluetooth audio. Not checked on Debian 14: the public image itself, `pomera-torne`, `pomera-rtpmidi` and hibernation.
+
 ## [2026.12.29] - 2026-12-29
 
 **PlayStation 3 用の地上デジタルチューナー「torne（トルネ）」をつなぐと、ポメラでワンセグ放送を見られるようになりました。** 映像はワンセグ（320×180）です。フルセグの視聴と録画には対応していません。torne 本体のほかに、テレビのアンテナ線と、セルフパワー（外部給電）の USB ハブが必要です。使い方は README の「テレビ（ワンセグ）」にあります。

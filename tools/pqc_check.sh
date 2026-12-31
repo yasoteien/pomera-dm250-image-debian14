@@ -10,6 +10,7 @@
 # 確認する項目:
 #   ssh            クライアントの既定の鍵交換（ssh -G）が、耐量子の方式だけか
 #   sshd           サーバーの鍵交換（sshd -T。sudo -n が通る時だけ）が、耐量子の方式だけか
+#   ホスト鍵の署名  クライアントが耐量子の方式を先に求めるか、サーバーに耐量子のホスト鍵があるか
 #   TLS（OpenSSL）  実際に接続先へ接続し、ネゴシエートされた鍵交換のグループが ML-KEM を含むか
 #   TLS（GnuTLS）   ML-KEM のグループに対応しているか（gnutls-cli がある時だけ）
 # 結果は 1 行ずつ OK・NG・NA（確認できない）で表示し、最後に「耐量子 n／確認 m」を表示する。
@@ -44,6 +45,15 @@ if command -v sshd >/dev/null || [ -x /usr/sbin/sshd ]; then
 		else say NG "sshd（サーバー）: 耐量子でない鍵交換が含まれる:$bad"; fi
 	else say NA "sshd（サーバー）: sudo -n で sshd -T を実行できない（sudo /usr/sbin/sshd -T | grep -i kexalgorithms で確認する）"; fi
 else say NA "sshd（サーバー）: sshd がインストールされていない"; fi
+
+# ssh のホスト鍵の署名（クライアントが耐量子を先に求めるか、サーバーが耐量子のホスト鍵を持つか）
+if command -v ssh >/dev/null; then
+	hk=$(ssh -G pqc-check.invalid 2>/dev/null | awk 'tolower($1) == "hostkeyalgorithms" { print $2 }')
+	case $hk in ssh-mldsa*) say OK "ssh（ホスト鍵の署名）: 初めての接続先に、耐量子の方式を先に求める（${hk%%,*}）" ;; *) say NG "ssh（ホスト鍵の署名）: 耐量子でない方式を先に求める（${hk%%,*}）" ;; esac
+fi
+if ls /etc/ssh/ssh_host_*_key.pub >/dev/null 2>&1; then
+	if grep -qs '^ssh-mldsa' /etc/ssh/ssh_host_*_key.pub; then say OK "sshd（ホスト鍵）: 耐量子のホスト鍵がある"; else say NG "sshd（ホスト鍵）: 耐量子のホスト鍵が無い"; fi
+else say NA "sshd（ホスト鍵）: ホスト鍵がまだ無い"; fi
 
 # TLS（OpenSSL）
 if command -v openssl >/dev/null; then

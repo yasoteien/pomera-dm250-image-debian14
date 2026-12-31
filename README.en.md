@@ -1,6 +1,6 @@
 # pomera-dm250-image-debian14 (Debian 14 SD card image for the Pomera DM250, test release)
 
-**📖 Manual (free PDF, about 39 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
+**📖 Manual (free PDF, about 55 MB, Japanese only): [pomera-dm250-book](https://github.com/yasoteien/pomera-dm250-book/releases/latest)**. It covers SD card setup, writing, MIDI, games and the kernel.
 
 A test release of an SD card image that runs Debian 14 (forky) on the King Jim Pomera DM250 (Japanese model). Write it to an SD card, insert the card, and power on.
 
@@ -16,9 +16,9 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read "About this test release" and the disclaimer below first.
 
-Version: 2026.12.29 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.29 )
+Version: 2026.12.31 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.31 )
 
-This Debian 14 test image has not been booted on a DM250 yet (the Debian 13 image has been checked with a test image). If you have a problem, use the [Debian 13 image](https://github.com/yasoteien/pomera-dm250-image/releases/latest).
+This Debian 14 test release has been checked on a DM250 with a test image that is almost the same (see "Checked on the real device with the Debian 14 test release"). If you have a problem, use the [Debian 13 image](https://github.com/yasoteien/pomera-dm250-image/releases/latest).
 
 ## About this test release
 
@@ -38,21 +38,21 @@ This Debian 14 test image has not been booted on a DM250 yet (the Debian 13 imag
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-forky-test-2026.12.29.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-forky-test-2026.12.31.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.29.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.31.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-87cbc3c550d5c7120959eb6b07788999bbc198e25fb8952700811a2b1dbc5cd9  pomera-dm250-forky-test-2026.12.29.img.xz
-883665ca1aa1771c058049e8de24f59fd8def01d7446a59302d3ded5b272af42  pomera-dm250-forky-test-2026.12.29.img
+68fe57283806c8e5c51814ac6114b784ab2bcf3a13c878194c6769739aa3121f  pomera-dm250-forky-test-2026.12.31.img.xz
+a8376347232d8efe5e3c0ebe551e74186b6f056be3cf87bcd650dd95c0f0cb0e  pomera-dm250-forky-test-2026.12.31.img
 ```
 
 ## Writing the SD card
@@ -63,7 +63,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.29.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.31.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -72,7 +72,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -82,7 +82,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.29.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -97,7 +97,7 @@ Insert the card into the DM250 and power on.
    - a user name and password (**there is no shared default password**; only the one you set here works; see "Password and root" below),
    - whether to connect to Wi-Fi (nmtui opens; see "Known issues").
 3. The internal memory, the stock dictionaries and the stock editor are set up automatically (about 6 minutes). Do not power off until it finishes.
-4. Then the login prompt appears. After logging in, `pomera` opens the stock editor, `fdtp` starts FDTP, `startx` starts XFCE, and `fbterm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
+4. Then the login prompt appears. After logging in, `pomera` opens the stock editor, `fdtp` starts FDTP, `startx` starts XFCE, and `pometerm` starts the Japanese terminal (`startx` does not work inside `fbterm`; `exit` it first).
 
 Right after the first login, a USB audio message (`usb_set_interface failed (-110)`) may appear on the screen. Sound still works.
 
@@ -109,7 +109,7 @@ After the user is made on the first boot, the documents in the internal memory a
 
 - After the import, the SD card holds a copy of the ATOK proper nouns (in the Mozc dictionary). **Do not distribute or give that SD card, or copies of it, to others.**
 - By default, nothing is written to the internal memory.
-- **On the Debian 14 test release, mounting the internal memory and importing the built-in dictionary and ATOK proper nouns have not yet been checked on the real device** (it works the same way as on the Debian 13 image).
+- On the Debian 14 test release, the read-only mount of the internal memory, the import of the built-in dictionary and the setup of the stock editor have been checked on the real device. Read-write use has not been checked on Debian 14.
 
 If this cannot be set up automatically, a notice appears at login. You can then set it up with `sudo fdtp-pomera-setup`; press Enter to take the default answer to each question (the defaults are this image's recommended settings).
 
@@ -192,7 +192,7 @@ When done, unmount it with `sudo umount /mnt/sd`, and power off before removing 
 
 ### Console language
 
-Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
+Right after logging in, the console cannot show Japanese, so messages are in English. Japanese is shown inside `pometerm` or `fbterm` and in XFCE started with `startx`. In both, Hankaku/Zenkaku or Ctrl+Space toggles Japanese input (Mozc).
 
 ### Password and root
 
@@ -205,7 +205,7 @@ Right after logging in, the console cannot show Japanese, so messages are in Eng
 - Writing: FDTP, pomera-stock (the stock editor), vim, emacs, nkf
 - Network: NetSurf (browser), curl, wget, git, rsync, ssh, cifs-utils (Windows shares)
 - Archives: zip, unzip, unar, lhasa, bzip2
-- Terminal and CLI tools: fbterm, tmux, screen, htop, fdclone
+- Terminal and CLI tools: pometerm (made for the Pomera, with tabs, Japanese input and wallpapers; see `man pometerm`), fbterm, tmux, screen, htop, fdclone
 - XFCE: xfce4-terminal, Thunar, pavucontrol (volume), blueman (Bluetooth)
 - Audio: fluidsynth, alsa-utils
 - Emulator: px68k-pomera (X68000)
@@ -284,9 +284,11 @@ In this test release, the image's recommended default for encrypted connections 
 | Connection | Default in this image |
 |---|---|
 | ssh (the sshd server and the ssh client) | Key exchange is limited to post-quantum methods (mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com). The settings are in `/etc/ssh/sshd_config.d/20-pomera-pqc.conf` and `/etc/ssh/ssh_config.d/20-pomera-pqc.conf` |
+| ssh host key signatures | The hybrid of ML-DSA and Ed25519 (ssh-mldsa44-ed25519) is preferred, with a fallback to classical methods. Hosts already recorded with only another key type are first checked with that key, and move to the new type from the next connection |
 | TLS (software using OpenSSL) | Debian's default: the post-quantum hybrid X25519MLKEM768 is preferred, with a fallback to classical methods when the server does not support it |
 | TLS (software using GnuTLS, such as apt over HTTPS and wget) | No post-quantum key exchange (Debian's GnuTLS does not support it) |
 
+- You can also create a post-quantum login key with `ssh-keygen -t mldsa44-ed25519`. The other side must support it (OpenSSH 10.6 or later). If you also have an Ed25519 or other key, that one may be used first.
 - ssh clients and servers without post-quantum key exchange (such as OpenSSH before 8.5) cannot connect.
 - To remove the limit, delete the two files. If ssh is on, restart the ssh server afterwards.
 
@@ -307,7 +309,7 @@ sudo apt update && sudo apt full-upgrade
 ```
 
 - Debian 14 is under development, so there are many updates, and a large upgrade takes a while.
-- **apt updates the Debian packages, the kernel, FDTP, `pomera-stock`, `px68k-pomera` and `pomera-rtpmidi`. The extras (`rmp-jukebox` and `tenmaho2` to `tenmaho6`) are not updated:** they come with a new image.
+- **apt updates the Debian packages, the kernel, FDTP, `pomera-stock`, `px68k-pomera`, `pomera-rtpmidi` and `pometerm`. The extras (`rmp-jukebox` and `tenmaho2` to `tenmaho6`) are not updated:** they come with a new image.
 - FDTP is updated by this as well, from its own apt repository (https://yasoteien.github.io/fdtp-apt/). The Debian 14 build of FDTP comes from the `forky` suite of that repository.
 - The kernel and U-Boot are updated by this from the signed apt repository of yasoteien/pomera-kernel (https://yasoteien.github.io/pomera-kernel-apt/). A new kernel is tried once on the next boot and kept if it boots normally (see https://github.com/yasoteien/pomera-kernel). The kernel is the same package as on the Debian 13 image.
 - Our Mozc build (mozc-server, ibus-mozc, uim-mozc, emacs-mozc-bin, mozc-utils-gui, mozc-renderer) is updated from the `forky` suite of the same pomera-kernel apt repository. It is not in the `stable` suite used by the Debian 13 image.
@@ -317,7 +319,19 @@ sudo apt update && sudo apt full-upgrade
 
 ### Checked on the real device with the Debian 14 test release
 
-Checked on a Pomera DM250 (kernel 7.3.9) on 16 December 2026:
+Checked on a Pomera DM250 on 31 December 2026, with a test image that is the same as this version except for the items under "Fixed" in the changelog:
+
+- Boot, the automatic first-boot setup, the Wi-Fi connection and a reboot
+- The read-only mount of the internal memory, the import of the built-in dictionary, and starting and quitting the stock editor
+- Post-quantum settings: ssh key exchange, host keys and login keys, hosts already recorded with an older key type, connecting to GitHub, and OpenSSL TLS (X25519MLKEM768)
+- `pometerm`: 13 automatic tests, including tabs, Japanese input and keys in emacs
+- FDTP video, the `rmp-jukebox` sample song with video, and px68k-pomera (up to the Human68k prompt)
+- Starting and quitting `tenmaho2` to `tenmaho6`, and XFCE
+- Bluetooth audio while Wi-Fi is in use (3 dropouts, about 0.08 seconds in total, in about 30 seconds; similar to Debian 13)
+- The fix for the repeated update check while charging (tested by adding the same setting on the device)
+
+Also checked on 16 December 2026:
+
 
 - Boot, Wi-Fi, DHCP (address, gateway and DNS), and the first-boot setup (including the Wi-Fi connection)
 - Post-quantum defaults: ssh (client and server) connects with post-quantum key exchange only, and OpenSSL TLS connected with X25519MLKEM768 to a server that supports it
@@ -327,7 +341,7 @@ Checked on a Pomera DM250 (kernel 7.3.9) on 16 December 2026:
 - Loading images (glycin; see "Remaining problems")
 - The XFCE wallpaper, task bar and Japanese input
 
-Not checked yet: pomera-stock (the stock editor), `tenmaho4`, `tenmaho5` and `tenmaho6` (checked on a DM250 with Debian 13), mounting the internal memory and importing the built-in dictionary and ATOK proper nouns, the Mozc candidate window (mozc-renderer), and hibernation.
+Not checked yet: booting the public image of this version itself, `pomera-torne`, `pomera-rtpmidi`, how the sound from USB audio is heard, read-write use of the internal memory, conversion with the imported dictionary and ATOK proper nouns, the Mozc candidate window (mozc-renderer), and hibernation.
 
 ### Problems that appeared on Debian 14 and are handled in the image
 
@@ -336,6 +350,7 @@ Not checked yet: pomera-stock (the stock editor), `tenmaho4`, `tenmaho5` and `te
 - No XFCE wallpaper: Debian 14's xfdesktop moved the default wallpaper, so a wallpaper is placed there.
 - No Japanese input in XFCE: Debian 14's im-config no longer starts ibus unless the session is known to be X11, so `startx` now marks the session as X11.
 - The XFCE task bar disappeared: on Debian 14 (Mesa 26), GLX on X11 cannot open the GPU device and the xfwm4 window manager exited. The settings for new users make xfwm4 use XPresent for its VBlank synchronisation instead.
+- While charging, the automatic update check (`apt-daily`) ran again about every 5 seconds: apt on Debian 14 checks for updates when it is told that a charger is connected, and the DM250 charger driver sends that notice repeatedly. `/etc/udev/rules.d/61-apt.rules` turns off only this (from 2026.12.31). The two daily checks still run.
 
 ### Remaining problems
 
