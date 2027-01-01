@@ -16,7 +16,7 @@ The Japanese README ([README.md](README.md)) is the authoritative version.
 - By default, nothing is written to the internal memory (eMMC); only when you make it read-write is the documents area written to (see "Making the internal documents read-write" below). Remove the SD card and the DM250 boots its stock software.
 - This is a test release. Read "About this test release" and the disclaimer below first.
 
-Version: 2026.12.31 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2026.12.31 )
+Version: 2027.01.01 (Release: https://github.com/yasoteien/pomera-dm250-image-debian14/releases/tag/v2027.01.01 )
 
 This Debian 14 test release has been checked on a DM250 with a test image that is almost the same (see "Checked on the real device with the Debian 14 test release"). If you have a problem, use the [Debian 13 image](https://github.com/yasoteien/pomera-dm250-image/releases/latest).
 
@@ -38,21 +38,21 @@ This Debian 14 test release has been checked on a DM250 with a test image that i
 
 - **A microSD card of 8 GB or larger** (a 4 GB card is too small). Writing the image erases the whole card.
 - A PC that can write SD cards (Windows, macOS, or Linux).
-- `pomera-dm250-forky-test-2026.12.31.img.xz` and `SHA256SUMS` from the Release.
+- `pomera-dm250-forky-test-2027.01.01.img.xz` and `SHA256SUMS` from the Release.
 
 ## Verify the download (sha256)
 
 `SHA256SUMS` has two lines: the `.img.xz` you download and the `.img` inside it. Make sure the hash of your `.img.xz` matches the `.img.xz` line.
 
-- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2026.12.31.img.xz -Algorithm SHA256`
+- Windows (PowerShell): `Get-FileHash .\pomera-dm250-forky-test-2027.01.01.img.xz -Algorithm SHA256`
 - macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`
 - Linux: `sha256sum -c --ignore-missing SHA256SUMS`
 
 (`--ignore-missing` skips the `.img` line, since you do not have that file.) The values for this version:
 
 ```
-68fe57283806c8e5c51814ac6114b784ab2bcf3a13c878194c6769739aa3121f  pomera-dm250-forky-test-2026.12.31.img.xz
-a8376347232d8efe5e3c0ebe551e74186b6f056be3cf87bcd650dd95c0f0cb0e  pomera-dm250-forky-test-2026.12.31.img
+43350324728f2f693fb6186b16adc9957042d71a3a2f915c1447b10b69911dcb  pomera-dm250-forky-test-2027.01.01.img.xz
+00bb405a61004c3505a24449fe3b56f03b1d19797dddad63f1bf32064f0510d8  pomera-dm250-forky-test-2027.01.01.img
 ```
 
 ## Writing the SD card
@@ -63,7 +63,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 1. Install and open Raspberry Pi Imager.
 2. You do not need to choose a device ("No filtering" is fine).
-3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2026.12.31.img.xz`.
+3. Under "Choose OS", pick **"Use custom"** at the bottom of the list and select `pomera-dm250-forky-test-2027.01.01.img.xz`.
 4. Under "Choose storage", pick the SD card. **Check the size and name so that you do not pick another disk.**
 5. If asked about OS customisation, answer **"No"** (this image asks for a user name and password on its first boot).
 6. When writing and verifying are done, eject the card.
@@ -72,7 +72,7 @@ Raspberry Pi Imager (https://www.raspberrypi.com/software/) writes the `.img.xz`
 
 ```
 lsblk                          # find the SD card (e.g. /dev/sdX) by its size
-xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc pomera-dm250-forky-test-2027.01.01.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 ### macOS with dd
@@ -82,7 +82,7 @@ Install `xz` with Homebrew or similar (`brew install xz`).
 ```
 diskutil list                  # find the SD card (e.g. /dev/diskN) by its size
 diskutil unmountDisk /dev/diskN
-xz -dc pomera-dm250-forky-test-2026.12.31.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
+xz -dc pomera-dm250-forky-test-2027.01.01.img.xz | sudo dd of=/dev/rdiskN bs=4m conv=fsync
 diskutil eject /dev/diskN
 ```
 
@@ -319,7 +319,9 @@ sudo apt update && sudo apt full-upgrade
 
 ### Checked on the real device with the Debian 14 test release
 
-Checked on a Pomera DM250 on 31 December 2026, with a test image that is the same as this version except for the items under "Fixed" in the changelog:
+On 1 January 2027, with a test image of the same contents as this version, we checked boot, the automatic first-boot setup, Wi-Fi, a reboot, `apt update` with only the RSA 4096 public key, FDTP video, the `rmp-jukebox` sample song with video, px68k-pomera, the stock editor and XFCE. The repeated update check while charging did not occur.
+
+Checked on a Pomera DM250 on 31 December 2026, with a test image of the previous version:
 
 - Boot, the automatic first-boot setup, the Wi-Fi connection and a reboot
 - The read-only mount of the internal memory, the import of the built-in dictionary, and starting and quitting the stock editor
